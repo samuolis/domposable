@@ -27,7 +27,6 @@ import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.ui.window.PopupProperties
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedToggleButton
 import androidx.compose.material3.ExpandedDockedSearchBar
@@ -106,6 +105,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.PopupProperties
 import io.github.samuolis.domposable.foundation.DomposableButtonStyle
 import io.github.samuolis.domposable.foundation.DomposableColor
 import io.github.samuolis.domposable.foundation.DomposableOrientation
@@ -122,7 +122,6 @@ import io.github.samuolis.domposable.ui.DomposableFloatingToolbarProps
 import io.github.samuolis.domposable.ui.DomposableFloatingToolbarVariant
 import io.github.samuolis.domposable.ui.DomposableLoadingIndicatorProps
 import io.github.samuolis.domposable.ui.DomposableMenuProps
-import io.github.samuolis.domposable.ui.LocalDomposableNativeMenuFocusable
 import io.github.samuolis.domposable.ui.DomposableModifier
 import io.github.samuolis.domposable.ui.DomposablePullToRefreshProps
 import io.github.samuolis.domposable.ui.DomposablePullToRefreshState
@@ -132,6 +131,7 @@ import io.github.samuolis.domposable.ui.DomposableSplitButtonProps
 import io.github.samuolis.domposable.ui.DomposableSwipeDirection
 import io.github.samuolis.domposable.ui.DomposableSwipeToDismissProps
 import io.github.samuolis.domposable.ui.DomposableToggleButtonProps
+import io.github.samuolis.domposable.ui.LocalDomposableNativeMenuFocusable
 import io.github.samuolis.domposable.ui.LocalDomposableTokens
 import io.github.samuolis.domposable.ui.domposableFormEnabled
 import io.github.samuolis.domposable.ui.toComposeModifier
