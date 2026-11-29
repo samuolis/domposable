@@ -27,6 +27,7 @@ import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.ui.window.PopupProperties
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedToggleButton
 import androidx.compose.material3.ExpandedDockedSearchBar
@@ -121,6 +122,7 @@ import io.github.samuolis.domposable.ui.DomposableFloatingToolbarProps
 import io.github.samuolis.domposable.ui.DomposableFloatingToolbarVariant
 import io.github.samuolis.domposable.ui.DomposableLoadingIndicatorProps
 import io.github.samuolis.domposable.ui.DomposableMenuProps
+import io.github.samuolis.domposable.ui.LocalDomposableNativeMenuFocusable
 import io.github.samuolis.domposable.ui.DomposableModifier
 import io.github.samuolis.domposable.ui.DomposablePullToRefreshProps
 import io.github.samuolis.domposable.ui.DomposablePullToRefreshState
@@ -179,6 +181,7 @@ private fun NativeMenuPopup(
         DropdownMenu(
             expanded = props.expanded,
             onDismissRequest = props.onDismiss,
+            properties = PopupProperties(focusable = LocalDomposableNativeMenuFocusable.current),
             modifier = modifier.toComposeModifier(),
             offset = DpOffset(props.anchorOffset.x.dp, props.anchorOffset.y.dp),
             shape = appearance.nativeShape(MenuDefaults.shape),
