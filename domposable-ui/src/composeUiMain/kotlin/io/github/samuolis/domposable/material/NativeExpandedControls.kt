@@ -105,6 +105,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.PopupProperties
 import io.github.samuolis.domposable.foundation.DomposableButtonStyle
 import io.github.samuolis.domposable.foundation.DomposableColor
 import io.github.samuolis.domposable.foundation.DomposableOrientation
@@ -130,6 +131,7 @@ import io.github.samuolis.domposable.ui.DomposableSplitButtonProps
 import io.github.samuolis.domposable.ui.DomposableSwipeDirection
 import io.github.samuolis.domposable.ui.DomposableSwipeToDismissProps
 import io.github.samuolis.domposable.ui.DomposableToggleButtonProps
+import io.github.samuolis.domposable.ui.LocalDomposableNativeMenuFocusable
 import io.github.samuolis.domposable.ui.LocalDomposableTokens
 import io.github.samuolis.domposable.ui.domposableFormEnabled
 import io.github.samuolis.domposable.ui.toComposeModifier
@@ -179,6 +181,7 @@ private fun NativeMenuPopup(
         DropdownMenu(
             expanded = props.expanded,
             onDismissRequest = props.onDismiss,
+            properties = PopupProperties(focusable = LocalDomposableNativeMenuFocusable.current),
             modifier = modifier.toComposeModifier(),
             offset = DpOffset(props.anchorOffset.x.dp, props.anchorOffset.y.dp),
             shape = appearance.nativeShape(MenuDefaults.shape),

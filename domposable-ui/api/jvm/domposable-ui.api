@@ -318,6 +318,12 @@ public final class io/github/samuolis/domposable/ui/ComposableSingletons$Domposa
 	public final fun getLambda$955485731$io_github_samuolis_domposable_domposable_ui ()Lkotlin/jvm/functions/Function2;
 }
 
+public final class io/github/samuolis/domposable/ui/ComposableSingletons$DomposableNativeMenuFocusKt {
+	public static final field INSTANCE Lio/github/samuolis/domposable/ui/ComposableSingletons$DomposableNativeMenuFocusKt;
+	public fun <init> ()V
+	public final fun getLambda$-389538281$io_github_samuolis_domposable_domposable_ui ()Lkotlin/jvm/functions/Function2;
+}
+
 public final class io/github/samuolis/domposable/ui/ComposableSingletons$ExtendedComponentsKt {
 	public static final field INSTANCE Lio/github/samuolis/domposable/ui/ComposableSingletons$ExtendedComponentsKt;
 	public fun <init> ()V
@@ -2501,6 +2507,10 @@ public final class io/github/samuolis/domposable/ui/DomposableMultiChoiceSegment
 	public final fun getSelectedIndices ()Ljava/util/Set;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/samuolis/domposable/ui/DomposableNativeMenuFocusKt {
+	public static final fun DomposableMenu (Lio/github/samuolis/domposable/ui/DomposableMenuProps;ZLio/github/samuolis/domposable/ui/DomposableModifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class io/github/samuolis/domposable/ui/DomposableNavigationBarProps {
