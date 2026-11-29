@@ -35,11 +35,12 @@ class NativeMenuAnchorTest {
         compose.setContent {
             DomposableMaterialTheme {
                 DomposableMenu(
-                    props = DomposableMenuProps(
-                        expanded = true,
-                        onDismiss = { dismissed++ },
-                        items = listOf(DomposableMenuItem("React", { selected++ })),
-                    ),
+                    props =
+                        DomposableMenuProps(
+                            expanded = true,
+                            onDismiss = { dismissed++ },
+                            items = listOf(DomposableMenuItem("React", { selected++ })),
+                        ),
                     nativeFocusable = false,
                 )
             }
