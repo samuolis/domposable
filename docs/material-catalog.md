@@ -168,7 +168,7 @@ DomposableChip(
 
 `DomposableItemAppearance` separates the visual `minHeight` from `minimumInteractiveSize`, so a compact chip can retain a larger touch target. Its selected, disabled, focused, hovered and pressed colors belong to the actual control. `disabledSelectedContainer`, `disabledSelectedContent` and `disabledSelectedBorder` customize selected items while disabled. Omitting them preserves each component's existing disabled styling; controls using generic disabled colors fall back to those values. Border overrides apply to controls that draw borders or indicators, rather than adding a border to a native Material component that has none. Field colors distinguish unfocused, focused, error and disabled decoration; inner field padding and outline widths use the field appearance, while its outer modifier controls layout.
 
-The Material adapter uses the same stable AndroidX Graphics Shapes 1.1 morph engine as native Material for determinate loading indicators. Its portable circle-to-soft-burst geometry is checked against the installed Material implementation. This does not raise the stable Compose 1.12.2 baseline.
+The Material adapter uses the same stable AndroidX Graphics Shapes 1.1 morph engine as native Material for determinate loading indicators. Its portable circle-to-soft-burst geometry is checked against the installed Material implementation. The adapter uses the stable Compose baseline listed in the [compatibility guide](compatibility.md).
 
 ## Linear progress appearance
 

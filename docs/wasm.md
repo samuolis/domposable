@@ -19,7 +19,7 @@ The example retains ordinary drafts through browser restoration. Its sample pass
 
 ## Supported baseline and test boundaries
 
-The Wasm comparison uses **Compose Multiplatform 1.12.2**. Its accessibility mirror is experimental and substantially more limited than the bridge used by Domposable 0.7.0, which depended on CMP 1.13 alpha. Semantic HTML is the primary web renderer; use it for browser forms and accessible web applications.
+The Wasm comparison uses **Compose Multiplatform 1.13.0** with its experimental accessibility mirror. Semantic HTML is the primary web renderer; use it for browser forms and accessible web applications.
 
 Chromium checks exercise native keyboard text input, Unicode, password masking and exclusion from browser history, controlled callbacks, disabled canvas interactions, navigation draft retention and action/Escape dismissal. Screenshot checks cover the shared layouts. These are functional and visual checks, not a guarantee of accessible Wasm controls.
 
@@ -35,9 +35,9 @@ ComposeViewport(document.getElementById("root")!!, configure = {
 }
 ```
 
-## Known stable-bridge limitations
+## Previous stable-bridge audit
 
-The [CMP 1.12.2 bridge source](https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-wasm-js/1.12.2/ui-wasm-js-1.12.2-sources.jar), `ComposeWebSemanticsListener`, exports only part of Compose semantics:
+The previous comparison used the [CMP 1.12.2 bridge source](https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-wasm-js/1.12.2/ui-wasm-js-1.12.2-sources.jar), `ComposeWebSemanticsListener`, exports only part of Compose semantics:
 
 | Area | Stable Wasm comparison | Semantic HTML |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ Tests record these omissions explicitly. They locate unnamed Wasm fields by exis
 
 The WCAG audit runs all WCAG 2 A/AA axe rules without disabling any rule. Its exact node descriptors and counts are pinned; a changed or new finding fails CI and requires inspection. The report is written **before** the assertion, including on failure, to `build/accessibility/wasm-input-lab.json` in the Actions artifact. It is a regression audit with known failures, not a clean accessibility scan or conformance certification.
 
-The expected stable input-lab findings are two unnamed editable nodes (`aria-input-field-name`), two headings without levels (`aria-required-attr`) and the upstream canvas role (`aria-roles`). State and modal omissions are checked separately because axe cannot detect every missing semantic. Findings from the 0.7.0 alpha bridge must not be used as evidence for this baseline.
+The CMP 1.12.2 input-lab findings were two unnamed editable nodes (`aria-input-field-name`), two headings without levels (`aria-required-attr`) and the upstream canvas role (`aria-roles`). State and modal omissions are checked separately because axe cannot detect every missing semantic. Findings from the 0.7.0 alpha bridge must not be used as evidence for this baseline.
 
 Wasm remains an experimental comparison. Physical screen-reader review is deferred, and these checks do not establish parity with HTML or native assistive technology. No stable 1.0 release is scheduled.
 
