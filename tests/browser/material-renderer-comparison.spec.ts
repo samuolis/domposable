@@ -55,7 +55,7 @@ for (const theme of themes) {
                 }
                 const control = renderer === 'wasm' && target.key === 'slider'
                   ? page.getByLabel(target.name, { exact: true }).first()
-                  : page.getByRole(renderer === 'wasm' ? 'button' : target.role, { name: target.name, exact: true }).first();
+                  : page.getByRole(target.role, { name: target.name, exact: true }).first();
                 await expect(control).toBeAttached();
                 if (renderer !== 'wasm' || target.key !== 'slider') await expect(control).toBeVisible();
                 const measured = renderer === 'wasm' && target.key === 'slider' ? null : await visibleBounds(control);
@@ -63,7 +63,7 @@ for (const theme of themes) {
                   expect(measured?.width).toBeGreaterThan(0);
                   htmlBounds.set(target.key, measured!);
                 }
-                // CMP 1.12.2 exposes slider labels without bounds; use the shared fixture's HTML coordinates.
+                // Use the shared fixture's HTML coordinates for canvas slider interactions.
                 const bounds = renderer === 'wasm' && target.key === 'slider' ? htmlBounds.get(target.key) : measured;
                 expect(bounds?.width).toBeGreaterThan(0);
                 const suffix = target.key === 'checkbox' ? '' : `-${target.key}`;
