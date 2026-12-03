@@ -14,7 +14,7 @@ async function edit(page: Page, id: string, value: string, password = false) {
   const backing = page.locator('.compose-backing-field');
   await expect(backing).toBeFocused();
   await expect(backing).toHaveAttribute('inputmode', password ? 'password' : 'text');
-  if (password) await expect(backing).toHaveAttribute('type', 'password');
+  if (password) await expect(backing).toHaveAttribute('aria-hidden', 'true');
   await page.keyboard.insertText(value);
   await expect(field).toHaveText(password ? '•'.repeat(value.length) : value);
   return field;
@@ -69,9 +69,8 @@ test.describe('Stable Wasm comparison and bridge limits', () => {
 
   test('password semantics are masked and the private field is not saved in browser history', async ({ page }) => {
     await edit(page, 'input-secret', 'Fake password 123', true);
-    // Playwright serializes native password input.value: microsoft/playwright-mcp#1566.
-    expect(await page.locator('#cmp_a11y_root').ariaSnapshot()).not.toContain('Fake password 123');
-    await activate(page.getByRole('button', { name: 'Tasks', exact: true }));
+    expect(await page.locator('body').ariaSnapshot()).not.toContain('Fake password 123');
+    await activate(page.getByRole('tab', { name: 'Tasks', exact: true }));
     await expect(page).toHaveURL(/#\/tasks$/);
     expect(await page.evaluate(() => JSON.stringify(history.state))).not.toContain('Fake password 123');
     await page.goBack();
@@ -121,7 +120,9 @@ test.describe('Stable Wasm comparison and bridge limits', () => {
       source: 'Compose 1.13.0 semantics bridge', certification: false, findings, axe: results,
     }, null, 2));
     expect(findings.map(node => JSON.stringify(node)).sort()).toEqual([
-      ...Array.from({ length: 2 }, () => ({ rule: 'aria-input-field-name', tag: 'DIV', role: 'textbox', orientation: null, text: '' })),
+      { rule: 'aria-allowed-attr', tag: 'DIV', role: null, orientation: 'vertical', text: '' },
+      ...['Components', 'Recipes', 'Tasks'].map(text =>
+        ({ rule: 'aria-required-parent', tag: 'DIV', role: 'tab', orientation: null, text })),
       { rule: 'aria-roles', tag: 'CANVAS', role: 'generic', orientation: null, text: '' },
       { rule: 'aria-required-attr', tag: 'DIV', role: 'heading', orientation: null, text: '◈ Domposable' },
       { rule: 'aria-required-attr', tag: 'DIV', role: 'heading', orientation: null, text: 'Input and accessibility lab' },

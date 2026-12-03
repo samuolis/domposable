@@ -114,14 +114,14 @@ test('Wasm route overlay preserves its live draft through native pointer actions
   await canvasClick(page, request);
   const overlay = page.getByRole('button', { name: 'Keep editing', exact: true });
   await expect(overlay).toHaveCount(1);
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page.locator('[aria-modal="true"]')).toHaveCount(0);
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toHaveAttribute('aria-modal', 'true');
   await page.mouse.move(0, 0);
   const opened = await settledCapture(page);
   expect(opened.equals(closed)).toBe(false);
   await canvasClick(page, overlay);
   await page.mouse.move(0, 0);
-  // Stable CMP can retain a dismissed modal's mirror and click delegates.
+  await expect(dialog).toHaveCount(0);
   await expect.poll(async () => (await page.screenshot()).equals(closed)).toBe(true);
   await page.mouse.click(requestBounds!.x + requestBounds!.width / 2, requestBounds!.y + requestBounds!.height / 2);
   await page.mouse.move(0, 0);
@@ -133,5 +133,5 @@ test('Wasm route overlay preserves its live draft through native pointer actions
   await settledCapture(page);
   await page.mouse.click(field!.x + field!.width / 2, field!.y + field!.height / 2);
   await expect(backing).toBeFocused();
-  await expect(backing).toHaveValue('Wasm retained draft');
+  await expect(backing).toHaveText('Wasm retained draft');
 });

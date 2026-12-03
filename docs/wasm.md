@@ -15,7 +15,7 @@ DomposableTextField(
 )
 ```
 
-The example retains ordinary drafts through browser restoration. Its sample password stays in memory and is never registered with browser-history saveables; a page refresh clears it. The Material adapter keeps its internal password editor state in `remember`, leaving persistence to the application instead of automatically saving private text. The purpose controls native keyboard input and password masking, while HTML uses a native password input. Domposable also masks the stable Wasm accessibility mirror and sets its focused password backing editor to `type="password"`; CMP 1.12 otherwise leaves that editor as a plain text input.
+The example retains ordinary drafts through browser restoration. Its sample password stays in memory and is never registered with browser-history saveables; a page refresh clears it. The Material adapter keeps its internal password editor state in `remember`, leaving persistence to the application instead of automatically saving private text. The purpose controls native keyboard input and password masking, while HTML uses a native password input. The Wasm semantics mirror exposes a masked password field. Domposable hides the underlying password editor from the accessibility tree so it cannot announce the unmasked value.
 
 ## Supported baseline and test boundaries
 
@@ -35,25 +35,11 @@ ComposeViewport(document.getElementById("root")!!, configure = {
 }
 ```
 
-## Previous stable-bridge audit
+## Stable-bridge audit
 
-The previous comparison used the [CMP 1.12.2 bridge source](https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-wasm-js/1.12.2/ui-wasm-js-1.12.2-sources.jar), `ComposeWebSemanticsListener`, exports only part of Compose semantics:
+Compose Multiplatform 1.13.0 exposes field names, toggle roles and state, disabled state, and modal semantics. The Chromium comparison checks them alongside canvas interaction and rendered dialog dismissal.
 
-| Area | Stable Wasm comparison | Semantic HTML |
-| --- | --- | --- |
-| Field labels and validation | Field labels and errors are not merged into the editable node's accessible name; `aria-invalid` is absent | Native labels, associated error descriptions and `aria-invalid` |
-| Toggles and tabs | Clickable nodes become buttons, overriding their checkbox, switch, radio or tab role | Native controls and appropriate roles |
-| Checked and disabled state | `aria-checked` and `aria-disabled` are not exported | Checked and disabled states follow shared values |
-| Dialogs | No dialog role, `aria-modal` or inert background; the mirror can retain a dismissed dialog owner. Pointer/Escape dismissal is verified against settled rendered frames | Modal semantics, focus isolation and restoration |
-| Assistive click delegates | Handlers and the mirrored tree can remain stale after overlay replacement; dismissal checks use native canvas pointer/keyboard input and rendered-frame comparisons | Native browser event handlers |
-| Canvas role | Upstream canvas publishes `role="generic"`, rejected by axe | No canvas mirror needed |
-| Headings | Heading role without `aria-level` | Native heading elements |
-
-Tests record these omissions explicitly. They locate unnamed Wasm fields by existing test IDs or a unique enclosing form and verify real input/callback behavior. Pointer checks target the canvas where the old accessibility delegate cannot represent disabled state. Tests do not inject replacement roles, labels or ARIA state into the mirror.
-
-The WCAG audit runs all WCAG 2 A/AA axe rules without disabling any rule. Its exact node descriptors and counts are pinned; a changed or new finding fails CI and requires inspection. The report is written **before** the assertion, including on failure, to `build/accessibility/wasm-input-lab.json` in the Actions artifact. It is a regression audit with known failures, not a clean accessibility scan or conformance certification.
-
-The CMP 1.12.2 input-lab findings were two unnamed editable nodes (`aria-input-field-name`), two headings without levels (`aria-required-attr`) and the upstream canvas role (`aria-roles`). State and modal omissions are checked separately because axe cannot detect every missing semantic. Findings from the 0.7.0 alpha bridge must not be used as evidence for this baseline.
+The WCAG audit runs all WCAG 2 A/AA axe rules and pins the exact findings. The current input lab has two headings without levels, three tabs without a tablist parent, an invalid orientation attribute on a scrolling region, and the canvas’s generic role. The report is written to `build/accessibility/wasm-input-lab.json` before the assertion, including on failure. The [Compose bridge source](https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-wasm-js/1.13.0/ui-wasm-js-1.13.0-sources.jar) is available for comparison.
 
 Wasm remains an experimental comparison. Physical screen-reader review is deferred, and these checks do not establish parity with HTML or native assistive technology. No stable 1.0 release is scheduled.
 
