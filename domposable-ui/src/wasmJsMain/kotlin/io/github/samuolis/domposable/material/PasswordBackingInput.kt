@@ -8,13 +8,18 @@ import org.w3c.dom.ShadowRoot
 import org.w3c.dom.events.Event
 
 internal actual fun protectPasswordBackingInput(): () -> Unit {
-    // CMP 1.12 sets inputmode=password but leaves the backing editor as a plain text input.
     val listener: (Event) -> Unit = { event ->
-        val input = event.target as? HTMLInputElement
+        val input = event.target as? Element
         if (input?.classList?.contains("compose-backing-field") == true &&
-            input.getAttribute("inputmode") == "password" && input.type != "password"
+            input.getAttribute("inputmode") == "password"
         ) {
-            input.type = "password"
+            if (input is HTMLInputElement) {
+                input.type = "password"
+            } else {
+                // Compose 1.13 edits in a hidden contenteditable span. Its separate
+                // semantics mirror already exposes a masked password field.
+                input.setAttribute("aria-hidden", "true")
+            }
         }
     }
     val roots = mutableListOf<ShadowRoot>()

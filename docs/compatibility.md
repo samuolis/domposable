@@ -19,9 +19,9 @@ Desktop and Wasm support are **experimental**. HTML and Wasm share the optional 
 
 | Dependency | Version |
 | --- | --- |
-| Kotlin / Compose compiler | 2.4.21 |
-| Compose Multiplatform plugin / runtime / UI / HTML | 1.12.2 (stable) |
-| AndroidX Compose core / host tests | 1.12.1 (stable) |
+| Kotlin / Compose compiler | 2.5.0 |
+| Compose Multiplatform plugin / runtime / UI / HTML | 1.13.0 (stable) |
+| AndroidX Compose core / host tests | 1.13.0 (stable) |
 | Native Material3 | 1.12.0-alpha03 (separately versioned) |
 | Navigation 3 runtime / Compose UI display | 1.2.0 / 1.2.0 |
 | KSP | 2.3.12 |
