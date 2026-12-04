@@ -27,6 +27,7 @@ import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.RangeSlider
+import androidx.compose.material3.RangeSliderState
 import androidx.compose.material3.RichTooltip
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -454,15 +455,22 @@ internal fun NativeRangeSlider(
     val startInteraction = remember { MutableInteractionSource() }
     val endInteraction = remember { MutableInteractionSource() }
     val enabled = props.enabled && domposableFormEnabled()
+    val state =
+        remember(props.range, props.steps) {
+            RangeSliderState(props.value.start, props.value.endInclusive, props.steps, props.range)
+        }
+    LaunchedEffect(props.value, state) {
+        if (props.value.endInclusive > state.endValue) state.endValue = props.value.endInclusive
+        state.startValue = props.value.start
+        state.endValue = props.value.endInclusive
+    }
     RangeSlider(
-        value = props.value,
+        state = state,
         onValueChange = { if (enabled) props.onValueChange(it) },
-        valueRange = props.range,
-        steps = props.steps,
         modifier = modifier.toComposeModifier().materialKeyboardFocusRing(),
         enabled = enabled,
-        startInteractionSource = startInteraction,
-        endInteractionSource = endInteraction,
+        startThumbInteractionSource = startInteraction,
+        endThumbInteractionSource = endInteraction,
         startThumb = {
             SliderDefaults.Thumb(
                 startInteraction,

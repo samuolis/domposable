@@ -2,7 +2,7 @@
 
 Domposable targets Material 3 component families through shared Compose calls. Native targets use Compose Multiplatform Material 3. Kotlin/JS renders semantic HTML. The standard and expressive themes share the same feature API.
 
-The inventory below maps the pinned `org.jetbrains.compose.material3:material3:1.12.0-alpha03` source artifact to shared Domposable components. See [platform coverage](coverage.md) for renderer boundaries and [compatibility](compatibility.md) for tested versions.
+The inventory below maps the pinned `org.jetbrains.compose.material3:material3:1.13.0` source artifact to shared Domposable components. See [platform coverage](coverage.md) for renderer boundaries and [compatibility](compatibility.md) for tested versions.
 
 The supported baseline uses stable Compose Multiplatform core. Material 3 has a separate version and opt-in API surface; an expressive component does not require upgrading the core to alpha.
 

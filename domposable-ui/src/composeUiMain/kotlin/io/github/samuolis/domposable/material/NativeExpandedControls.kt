@@ -29,13 +29,17 @@ import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedToggleButton
+import androidx.compose.material3.ElevatedToggleButtonDefaults
 import androidx.compose.material3.ExpandedDockedSearchBar
 import androidx.compose.material3.ExpandedDockedSearchBarWithGap
 import androidx.compose.material3.ExpandedFullScreenContainedSearchBar
 import androidx.compose.material3.ExpandedFullScreenSearchBar
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.FilledTonalToggleButton
+import androidx.compose.material3.FilledTonalToggleButtonDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.FloatingActionButtonMenu
@@ -50,6 +54,7 @@ import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.OutlinedToggleButton
+import androidx.compose.material3.OutlinedToggleButtonDefaults
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SearchBarValue
@@ -63,7 +68,6 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
-import androidx.compose.material3.TonalToggleButton
 import androidx.compose.material3.VerticalFloatingToolbar
 import androidx.compose.material3.carousel.CarouselItemScope
 import androidx.compose.material3.carousel.HorizontalCenteredHeroCarousel
@@ -505,7 +509,7 @@ private fun NativeCarouselContent(
             HorizontalCenteredHeroCarousel(
                 state,
                 modifier.toComposeModifier(),
-                maxItemWidth = props.preferredItemWidth.value.dp,
+                preferredItemWidth = props.preferredItemWidth.value.dp,
                 itemSpacing = props.spacing.value.dp,
                 minSmallItemWidth = props.minSmallItemWidth.value.dp,
                 maxSmallItemWidth = props.maxSmallItemWidth.value.dp,
@@ -662,7 +666,7 @@ internal fun NativeToggleButton(
     val colors =
         when (props.style) {
             DomposableButtonStyle.Elevated -> {
-                ToggleButtonDefaults.elevatedToggleButtonColors(
+                ElevatedToggleButtonDefaults.colors(
                     containerColor = container,
                     contentColor = contentColor,
                     disabledContainerColor =
@@ -675,7 +679,7 @@ internal fun NativeToggleButton(
             }
 
             DomposableButtonStyle.FilledTonal -> {
-                ToggleButtonDefaults.tonalToggleButtonColors(
+                FilledTonalToggleButtonDefaults.colors(
                     containerColor = container,
                     contentColor = contentColor,
                     disabledContainerColor =
@@ -688,7 +692,7 @@ internal fun NativeToggleButton(
             }
 
             DomposableButtonStyle.Outlined -> {
-                ToggleButtonDefaults.outlinedToggleButtonColors(
+                OutlinedToggleButtonDefaults.colors(
                     containerColor = container,
                     contentColor = contentColor,
                     disabledContainerColor =
@@ -701,7 +705,7 @@ internal fun NativeToggleButton(
             }
 
             DomposableButtonStyle.Filled, DomposableButtonStyle.Text -> {
-                ToggleButtonDefaults.toggleButtonColors(
+                ToggleButtonDefaults.colors(
                     containerColor = container,
                     contentColor = contentColor,
                     disabledContainerColor =
@@ -789,7 +793,7 @@ internal fun NativeToggleButton(
         }
 
         DomposableButtonStyle.FilledTonal -> {
-            TonalToggleButton(
+            FilledTonalToggleButton(
                 props.checked,
                 props.onCheckedChange,
                 buttonModifier,

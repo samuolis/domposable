@@ -331,6 +331,8 @@ jobs:
       - run: python scripts/ci/package_publications.py --unsigned
       - name: Resolve and compile published artifacts on all six targets
         run: ./gradlew :consumer-fixture:compileKotlinJvm :consumer-fixture:compileKotlinJs :consumer-fixture:compileKotlinWasmJs :consumer-fixture:compileAndroidMain :consumer-fixture:compileKotlinIosArm64 :consumer-fixture:compileKotlinIosSimulatorArm64 :component-wrapper-fixture:compileKotlinJvm :component-wrapper-fixture:compileKotlinJs :component-wrapper-fixture:compileKotlinWasmJs :component-wrapper-fixture:compileAndroidMain :component-wrapper-fixture:compileKotlinIosArm64 :component-wrapper-fixture:compileKotlinIosSimulatorArm64 :koin-example:compileKotlinJvm :koin-example:compileKotlinJs :koin-example:compileKotlinWasmJs :koin-example:compileAndroidMain :koin-example:compileKotlinIosArm64 :koin-example:compileKotlinIosSimulatorArm64 -Pdomposable.consumer.repository="$PWD/build/repository" --refresh-dependencies --console=plain
+      - name: Exercise Material 3 menu items from the published Android artifact
+        run: ./gradlew :consumer-fixture:testAndroidHostTest --tests '*PublishedMenuTest' -Pdomposable.consumer.repository="$PWD/build/repository" --console=plain
       - name: Build an independent starter against packaged artifacts
         run: |
           python3 scripts/create-starter.py "$RUNNER_TEMP/contacts-starter"

@@ -98,7 +98,7 @@ internal fun DomposableItemAppearance.nativeScrollFieldColors(
                 colors.disabledContainer?.nativeColor()
                     ?: MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.38f)
             },
-        unselectedContentColor =
+        contentColor =
             if (enabled) {
                 colors.content?.nativeColor() ?: MaterialTheme.colorScheme.outline
             } else {
@@ -305,7 +305,7 @@ private fun NativeScrollFieldContent(
                 ) { customItem.invoke(index, selected, enabled) }
             } else if (itemTextAppearance == null) {
                 androidx.compose.material3.ScrollFieldDefaults
-                    .Item(index, selected, colors)
+                    .Item(index, selected, colors = colors)
             } else {
                 Text(index.toString().padStart(2, '0'), style = textStyle, color = itemColor)
             }
@@ -486,15 +486,15 @@ internal fun NativeDropdownMenuItem(
             textColor = resolvedColors.content,
             containerColor = resolvedColors.container,
             leadingIconColor = resolvedColors.content,
-            trailingIconColor = resolvedColors.content,
+            trailingContentColor = resolvedColors.content,
             disabledTextColor = disabledContent,
             disabledContainerColor = disabledContainer,
             disabledLeadingIconColor = disabledContent,
-            disabledTrailingIconColor = disabledContent,
+            disabledTrailingContentColor = disabledContent,
             selectedTextColor = resolvedColors.selectedContent,
             selectedContainerColor = resolvedColors.selectedContainer,
             selectedLeadingIconColor = resolvedColors.selectedContent,
-            selectedTrailingIconColor = resolvedColors.selectedContent,
+            selectedTrailingContentColor = resolvedColors.selectedContent,
         )
     val regularMenuColors =
         MenuDefaults.itemColors().copy(
@@ -509,7 +509,7 @@ internal fun NativeDropdownMenuItem(
         )
     when {
         checked != null -> {
-            androidx.compose.material3.DropdownMenuItem(
+            androidx.compose.material3.CheckableDropdownMenuItem(
                 checked = checked,
                 onCheckedChange = { value -> if (value != checked) props.onClick() },
                 text = text,
@@ -517,7 +517,7 @@ internal fun NativeDropdownMenuItem(
                 modifier = itemModifier,
                 leadingIcon = props.leadingIcon,
                 checkedLeadingIcon = selectedIcon,
-                trailingIcon = trailing,
+                trailingContent = trailing,
                 supportingText = supporting,
                 enabled = enabled,
                 colors = menuColors,
@@ -531,7 +531,7 @@ internal fun NativeDropdownMenuItem(
         }
 
         selected != null -> {
-            androidx.compose.material3.DropdownMenuItem(
+            androidx.compose.material3.SelectableDropdownMenuItem(
                 selected = selected,
                 onClick = props.onClick,
                 text = text,
@@ -539,7 +539,7 @@ internal fun NativeDropdownMenuItem(
                 modifier = itemModifier,
                 leadingIcon = props.leadingIcon,
                 selectedLeadingIcon = selectedIcon,
-                trailingIcon = trailing,
+                trailingContent = trailing,
                 supportingText = supporting,
                 enabled = enabled,
                 colors = menuColors,
@@ -559,7 +559,7 @@ internal fun NativeDropdownMenuItem(
                 shape = shape,
                 modifier = itemModifier,
                 leadingIcon = props.leadingIcon,
-                trailingIcon = trailing,
+                trailingContent = trailing,
                 supportingText = supporting,
                 enabled = enabled,
                 colors = regularMenuColors,

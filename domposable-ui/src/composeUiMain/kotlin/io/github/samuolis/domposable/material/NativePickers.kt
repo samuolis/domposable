@@ -13,9 +13,11 @@ import androidx.compose.material3.DateRangePickerState
 import androidx.compose.material3.DisplayMode
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Surface
 import androidx.compose.material3.TimeInput
+import androidx.compose.material3.TimeInputDefaults
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDefaults
 import androidx.compose.material3.rememberDatePickerState
@@ -206,16 +208,34 @@ internal fun NativeTimePicker(
         TimePickerDefaults.colors(
             containerColor = appearance.pickerContainer(),
             clockDialSelectedContentColor = contentColor,
-            clockDialUnselectedContentColor = contentColor,
+            clockDialContentColor = contentColor,
             periodSelectorSelectedContentColor = contentColor,
-            periodSelectorUnselectedContentColor = contentColor,
+            periodSelectorContentColor = contentColor,
             timeSelectorSelectedContentColor = contentColor,
-            timeSelectorUnselectedContentColor = contentColor,
+            timeSelectorContentColor = contentColor,
         )
     NativePickerSurface(appearance, modifier, "Time picker") {
         when (props.mode) {
             DomposableTimePickerMode.Input -> {
-                TimeInput(state, colors = colors)
+                TimeInput(
+                    state,
+                    colors =
+                        TimeInputDefaults.colors(
+                            containerColor = colors.containerColor,
+                            periodSelectorBorderColor = colors.periodSelectorBorderColor,
+                            periodSelectorSelectedContainerColor = colors.periodSelectorSelectedContainerColor,
+                            periodSelectorContainerColor = colors.periodSelectorContainerColor,
+                            periodSelectorSelectedContentColor = colors.periodSelectorSelectedContentColor,
+                            periodSelectorContentColor = colors.periodSelectorContentColor,
+                            timeTextFieldColors =
+                                OutlinedTextFieldDefaults.colors(
+                                    focusedContainerColor = colors.timeSelectorSelectedContainerColor,
+                                    unfocusedContainerColor = colors.timeSelectorContainerColor,
+                                    focusedTextColor = colors.timeSelectorSelectedContentColor,
+                                    unfocusedTextColor = colors.timeSelectorContentColor,
+                                ),
+                        ),
+                )
             }
 
             DomposableTimePickerMode.Dial -> {

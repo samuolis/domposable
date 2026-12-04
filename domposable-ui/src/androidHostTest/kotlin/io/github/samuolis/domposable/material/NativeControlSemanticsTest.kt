@@ -153,6 +153,23 @@ class NativeControlSemanticsTest {
     }
 
     @Test
+    fun rangeSliderMovesBothThumbsWhenCallerReplacesTheRange() {
+        val value = mutableStateOf(1f..3f)
+        compose.setContent {
+            DomposableMaterialTheme {
+                DomposableRangeSlider(value.value, {}, "Start", "End", range = 0f..10f)
+            }
+        }
+        val thumbs = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo))
+        compose.runOnIdle { value.value = 6f..8f }
+        assertEquals(6f, thumbs[0].fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo].current)
+        assertEquals(8f, thumbs[1].fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo].current)
+        compose.runOnIdle { value.value = 1f..3f }
+        assertEquals(1f, thumbs[0].fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo].current)
+        assertEquals(3f, thumbs[1].fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo].current)
+    }
+
+    @Test
     fun appBarSpacingSeparatesItemsWithoutATrailingGap() {
         compose.setContent {
             DomposableMaterialTheme {
