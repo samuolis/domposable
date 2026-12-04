@@ -1,6 +1,7 @@
 package io.github.samuolis.domposable.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -67,7 +68,10 @@ actual fun DomposablePillNavigationBar(
                 PillNavigationItem(
                     item.key,
                     item.label,
-                    icon = { item.icon() },
+                    icon = { selected ->
+                        val contentColor = if (selected) style.selectedContentColor else style.contentColor
+                        CompositionLocalProvider(LocalContentColor provides contentColor, content = item.icon)
+                    },
                     enabled = formEnabled && item.enabled,
                     badge = item.badge,
                     contentDescription = item.contentDescription,
