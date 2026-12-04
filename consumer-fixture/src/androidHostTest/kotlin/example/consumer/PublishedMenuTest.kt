@@ -41,7 +41,11 @@ class PublishedMenuTest {
                 )
             }
         }
-        compose.onNodeWithText("Pin").assertIsNotSelected().performClick().assertIsSelected()
+        compose
+            .onNodeWithText("Pin")
+            .assertIsNotSelected()
+            .performClick()
+            .assertIsSelected()
         compose.onNodeWithText("Current folder").assertIsSelected()
         compose.onNodeWithText("Edit").performClick()
         compose.runOnIdle { assertEquals(1, clicks) }
