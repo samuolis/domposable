@@ -14,7 +14,7 @@ async function edit(page: Page, id: string, value: string, password = false) {
   const backing = page.locator('.compose-backing-field');
   await expect(backing).toBeFocused();
   await expect(backing).toHaveAttribute('inputmode', password ? 'password' : 'text');
-  if (password) await expect(backing).toHaveAttribute('type', 'password');
+  if (password) await expect(backing).toHaveAttribute('aria-hidden', 'true');
   await page.keyboard.insertText(value);
   await expect(field).toHaveText(password ? '•'.repeat(value.length) : value);
   return field;
@@ -30,10 +30,10 @@ test.describe('Stable Wasm comparison and bridge limits', () => {
 
   test('Unicode editing and supported click delegates update the shared feature', async ({ page }) => {
     await edit(page, 'input-name', 'Žąsis 李');
-    // CMP 1.12.2 maps all clickable semantics to buttons, including toggles.
-    const consent = page.getByRole('button', { name: 'Allow local preview', exact: true });
-    await expect(consent).not.toHaveAttribute('aria-checked');
+    const consent = page.getByRole('checkbox', { name: 'Allow local preview', exact: true });
+    await expect(consent).toHaveAttribute('aria-checked', 'false');
     await activate(consent);
+    await expect(consent).toHaveAttribute('aria-checked', 'true');
     await activate(page.getByRole('button', { name: 'Preview', exact: true }));
     await expect(page.getByText('Preview ready for Žąsis 李', { exact: true })).toHaveCount(1);
   });
@@ -52,15 +52,14 @@ test.describe('Stable Wasm comparison and bridge limits', () => {
     await expect(page.locator('#input-name')).toHaveText('Keyboard reached name');
   });
 
-  test('native disabled interactions retain edits while the bridge omits disabled state', async ({ page }) => {
+  test('disabled interactions retain edits and expose disabled state', async ({ page }) => {
     await edit(page, 'input-name', 'Retained edit');
-    const consent = page.getByRole('button', { name: 'Allow local preview', exact: true });
-    const editing = page.getByRole('button', { name: 'Editing enabled', exact: true });
+    const consent = page.getByRole('checkbox', { name: 'Allow local preview', exact: true });
+    const editing = page.getByRole('switch', { name: 'Editing enabled', exact: true });
     await canvasClick(page, consent);
     await canvasClick(page, editing);
-    await expect(page.locator('#input-name')).not.toHaveAttribute('aria-disabled');
-    await expect(consent).not.toHaveAttribute('aria-disabled');
-    // Exercise the actual disabled canvas control, not the incomplete assistive delegate.
+    await expect(page.locator('#input-name')).toHaveAttribute('aria-disabled', 'true');
+    await expect(consent).toHaveAttribute('aria-disabled', 'true');
     await canvasClick(page, consent);
     await canvasClick(page, editing);
     await expect(page.locator('#input-name')).toHaveText('Retained edit');
@@ -70,9 +69,8 @@ test.describe('Stable Wasm comparison and bridge limits', () => {
 
   test('password semantics are masked and the private field is not saved in browser history', async ({ page }) => {
     await edit(page, 'input-secret', 'Fake password 123', true);
-    // Playwright serializes native password input.value: microsoft/playwright-mcp#1566.
-    expect(await page.locator('#cmp_a11y_root').ariaSnapshot()).not.toContain('Fake password 123');
-    await activate(page.getByRole('button', { name: 'Tasks', exact: true }));
+    expect(await page.locator('body').ariaSnapshot()).not.toContain('Fake password 123');
+    await activate(page.getByRole('tab', { name: 'Tasks', exact: true }));
     await expect(page).toHaveURL(/#\/tasks$/);
     expect(await page.evaluate(() => JSON.stringify(history.state))).not.toContain('Fake password 123');
     await page.goBack();
@@ -81,7 +79,7 @@ test.describe('Stable Wasm comparison and bridge limits', () => {
     await expect(page.locator('#input-secret')).toHaveText('');
   });
 
-  test('native help actions and Escape dismiss the overlay despite stale modal semantics', async ({ page }) => {
+  test('native help actions and Escape dismiss the modal and its semantics', async ({ page }) => {
     const open = page.getByRole('button', { name: 'Open help', exact: true });
     const close = page.getByRole('button', { name: 'Close help', exact: true });
     const bounds = await open.boundingBox();
@@ -90,10 +88,8 @@ test.describe('Stable Wasm comparison and bridge limits', () => {
     const closed = await settledCapture(page);
     await canvasClick(page, open);
     await expect(close).toHaveCount(1);
-    await expect(page.getByRole('dialog')).toHaveCount(0);
-    await expect(page.locator('[aria-modal="true"]')).toHaveCount(0);
-    await expect.poll(() => page.locator('#cmp_a11y_root').evaluate(element =>
-      [...element.children].every(child => !(child as HTMLElement).inert))).toBe(true);
+    const modal = page.getByRole('dialog');
+    await expect(modal).toHaveAttribute('aria-modal', 'true');
     await page.mouse.move(0, 0);
     const opened = await settledCapture(page);
     expect(opened.equals(closed)).toBe(false);
@@ -101,13 +97,13 @@ test.describe('Stable Wasm comparison and bridge limits', () => {
     writeFileSync('build/screenshots/wasm/input-lab-help.png', opened);
     await canvasClick(page, close);
     await page.mouse.move(0, 0);
-    // CMP 1.12 can leave its mirror attached to the dismissed dialog owner.
-    // Verify actual rendered dismissal rather than trusting that stale tree.
+    await expect(modal).toHaveCount(0);
     await expect.poll(async () => (await page.screenshot()).equals(closed)).toBe(true);
     await page.mouse.click(bounds!.x + bounds!.width / 2, bounds!.y + bounds!.height / 2);
     await page.mouse.move(0, 0);
     await expect.poll(async () => (await page.screenshot()).equals(opened)).toBe(true);
     await page.keyboard.press('Escape');
+    await expect(modal).toHaveCount(0);
     await expect.poll(async () => (await page.screenshot()).equals(closed)).toBe(true);
   });
 
@@ -121,10 +117,12 @@ test.describe('Stable Wasm comparison and bridge limits', () => {
     // Export even on failure: a new bridge finding must be inspected, not silently accepted.
     mkdirSync('build/accessibility', { recursive: true });
     writeFileSync('build/accessibility/wasm-input-lab.json', JSON.stringify({
-      source: 'Compose 1.12.2 semantics bridge', certification: false, findings, axe: results,
+      source: 'Compose 1.13.0 semantics bridge', certification: false, findings, axe: results,
     }, null, 2));
     expect(findings.map(node => JSON.stringify(node)).sort()).toEqual([
-      ...Array.from({ length: 2 }, () => ({ rule: 'aria-input-field-name', tag: 'DIV', role: 'textbox', orientation: null, text: '' })),
+      { rule: 'aria-allowed-attr', tag: 'DIV', role: null, orientation: 'vertical', text: '' },
+      ...['Components', 'Recipes', 'Tasks'].map(text =>
+        ({ rule: 'aria-required-parent', tag: 'DIV', role: 'tab', orientation: null, text })),
       { rule: 'aria-roles', tag: 'CANVAS', role: 'generic', orientation: null, text: '' },
       { rule: 'aria-required-attr', tag: 'DIV', role: 'heading', orientation: null, text: '◈ Domposable' },
       { rule: 'aria-required-attr', tag: 'DIV', role: 'heading', orientation: null, text: 'Input and accessibility lab' },

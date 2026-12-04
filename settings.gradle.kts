@@ -27,6 +27,7 @@ rootProject.name = "domposable"
 include(
     ":domposable-foundation",
     ":domposable-ui",
+    ":domposable-rive",
     ":domposable-design-material",
     ":domposable-adaptive",
     ":domposable-screens",
@@ -39,6 +40,7 @@ include(
     ":metro-example",
     ":kobweb-example",
     ":koin-example",
+    ":koinStarterAndroid",
     ":catalog-api",
     ":catalog-impl",
     ":checkout-api",
