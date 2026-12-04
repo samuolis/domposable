@@ -41,7 +41,8 @@ actual fun DomposablePillNavigationBar(
         Nav(attrs = {
             domposableAttributes(modifier)
             attr("aria-label", label)
-            classes("d-navigation")
+            classes("d-pill-navigation")
+            attr("data-material", material.name.lowercase())
         }) {
             items.forEach { item ->
                 val href = item.href?.let(::safeDomposableHref)

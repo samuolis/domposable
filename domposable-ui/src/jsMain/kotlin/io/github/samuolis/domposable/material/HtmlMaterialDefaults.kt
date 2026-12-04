@@ -119,6 +119,17 @@ internal const val MATERIAL_DEFAULTS_CSS = """
 .d-chip-elevated:not(.d-item-hittarget){box-shadow:0 1px 3px rgb(0 0 0 / .24)}.d-chip-elevated.d-item-hittarget .d-chip-surface{box-shadow:0 1px 3px rgb(0 0 0 / .24)}
 :root .d-navigation:not(.d-navigation-links)>button>span[aria-hidden=true]:first-child,:root .d-navigation:not(.d-navigation-links)>a>span[aria-hidden=true]:first-child{width:max-content;min-width:44px;padding-inline:16px;font-size:16px;line-height:24px}
 :root .d-navigation:not(.d-navigation-links)>button,:root .d-navigation:not(.d-navigation-links)>a{font-weight:500;letter-spacing:.5px}
+.d-pill-navigation{display:flex;gap:2px;box-sizing:border-box;width:min(400px,100%);padding:4px;overflow-x:auto;border-radius:999px;background:var(--d-surface);box-shadow:0 2px 8px color-mix(in srgb,var(--d-on-surface) 16%,transparent)}
+@supports (backdrop-filter:blur(1px)){
+.d-pill-navigation[data-material=frosted],.d-pill-navigation[data-material=glass]{background:color-mix(in srgb,var(--d-surface) 85%,transparent);backdrop-filter:blur(16px)}
+.d-pill-navigation[data-material=glass]{background:color-mix(in srgb,var(--d-surface) 70%,transparent)}
+}
+.d-pill-navigation>:is(a,button){display:flex;flex:1 0 48px;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:4px 8px;border:0;border-radius:999px;background:transparent;color:var(--d-on-surface);font:inherit;font-size:var(--d-type-label-medium-size);line-height:var(--d-type-label-medium-line-height);text-decoration:none}
+.d-pill-navigation>[aria-current=page]{background:var(--d-primary);color:var(--d-on-primary)}
+.d-pill-navigation>:is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.d-pill-navigation>button:disabled{opacity:.38}
+@media(prefers-reduced-transparency:reduce){.d-pill-navigation[data-material]{background:var(--d-surface);backdrop-filter:none}}
+@media(forced-colors:active){.d-pill-navigation{border:1px solid CanvasText}.d-pill-navigation>[aria-current=page]{border:2px solid Highlight}}
 .d-bottom-app-bar{width:100%;border-radius:0}
 .d-persistent-bottom-sheet{display:flex;flex-direction:column;flex:none;overflow:hidden;padding:0;border-radius:28px 28px 0 0;background:var(--d-surface-container-low);box-shadow:0 1px 2px #0003}
 .d-persistent-bottom-sheet>.d-bottom-sheet-handle{display:grid;place-items:center;flex:none;align-self:center;width:48px;min-height:48px;padding:0;border:0;background:transparent;color:var(--d-on-surface-variant)}

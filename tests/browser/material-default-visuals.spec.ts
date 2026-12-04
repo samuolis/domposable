@@ -125,6 +125,20 @@ test('text fields, badges, and progress use Material default dimensions', async 
   }
 });
 
+test('floating navigation retains pill styling and keyboard selection', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#/material/navigation');
+
+  const pill = page.getByRole('navigation', { name: 'Floating navigation example' });
+  await expect(pill).toHaveCSS('border-radius', '999px');
+  await expect(pill.getByRole('button', { name: 'Home', exact: true })).toHaveAttribute('aria-current', 'page');
+  const saved = pill.getByRole('button', { name: 'Saved', exact: true });
+  await saved.focus();
+  await page.keyboard.press('Enter');
+  await expect(saved).toBeFocused();
+  await expect(saved).toHaveAttribute('aria-current', 'page');
+});
+
 test('horizontal Material navigation uses a full-width stacked bar', async ({ page }) => {
   await page.goto('/#/material/navigation');
 

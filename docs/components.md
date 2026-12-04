@@ -197,6 +197,8 @@ DomposableLazyGrid(
 
 ## Shell and feedback
 
+[Add floating pill navigation](architecture/pill-navigation.md) with stable destination keys and platform rendering.
+
 ```kotlin
 DomposableScaffold(
     topBar = {

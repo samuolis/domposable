@@ -47,6 +47,7 @@ actual fun DomposablePillNavigationBar(
     material: DomposablePillMaterial,
 ) {
     val colors = DomposableTheme.colors
+    val formEnabled = domposableFormEnabled()
     val style =
         PillBarStyle(
             material =
@@ -67,7 +68,7 @@ actual fun DomposablePillNavigationBar(
                     item.key,
                     item.label,
                     icon = { item.icon() },
-                    enabled = item.enabled,
+                    enabled = formEnabled && item.enabled,
                     badge = item.badge,
                     contentDescription = item.contentDescription,
                 )
@@ -77,7 +78,7 @@ actual fun DomposablePillNavigationBar(
         modifier = modifier.toComposeModifier().semantics { contentDescription = label },
         backdrop = LocalPillBackdrop.current,
         expanded = expanded,
-        onExpandRequest = onExpandRequest,
+        onExpandRequest = { if (formEnabled) onExpandRequest() },
         scrubEnabled = scrubEnabled,
         motionEnabled = motionEnabled,
         style = style,
