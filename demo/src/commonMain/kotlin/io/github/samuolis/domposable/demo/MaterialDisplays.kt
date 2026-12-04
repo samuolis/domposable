@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import io.github.samuolis.domposable.foundation.DomposableAlignment
 import io.github.samuolis.domposable.foundation.DomposableCardVariant
 import io.github.samuolis.domposable.foundation.DomposableColor
 import io.github.samuolis.domposable.foundation.DomposableOrientation
@@ -25,6 +26,7 @@ import io.github.samuolis.domposable.ui.DomposableBanner
 import io.github.samuolis.domposable.ui.DomposableBottomAppBar
 import io.github.samuolis.domposable.ui.DomposableBottomAppBarVariant
 import io.github.samuolis.domposable.ui.DomposableBottomSheet
+import io.github.samuolis.domposable.ui.DomposableBox
 import io.github.samuolis.domposable.ui.DomposableButton
 import io.github.samuolis.domposable.ui.DomposableCard
 import io.github.samuolis.domposable.ui.DomposableCarousel
@@ -47,6 +49,10 @@ import io.github.samuolis.domposable.ui.DomposableNavigationBar
 import io.github.samuolis.domposable.ui.DomposableNavigationDrawer
 import io.github.samuolis.domposable.ui.DomposableNavigationDrawerItem
 import io.github.samuolis.domposable.ui.DomposableNavigationItem
+import io.github.samuolis.domposable.ui.DomposablePillBackdropHost
+import io.github.samuolis.domposable.ui.DomposablePillBackdropSource
+import io.github.samuolis.domposable.ui.DomposablePillNavigationBar
+import io.github.samuolis.domposable.ui.DomposablePillNavigationItem
 import io.github.samuolis.domposable.ui.DomposableProgress
 import io.github.samuolis.domposable.ui.DomposablePullToRefresh
 import io.github.samuolis.domposable.ui.DomposableRichHtml
@@ -151,6 +157,30 @@ internal fun MaterialNavigation() {
             DomposableNavigationItem("Saved", "★"),
             DomposableNavigationItem("Account", "◉"),
         )
+    DomposablePillBackdropHost {
+        DomposableBox(DomposableModifier.fillMaxWidth(), alignment = DomposableAlignment.Center) {
+            DomposablePillBackdropSource(DomposableModifier.fillMaxWidth()) {
+                DomposableSurface(
+                    modifier = DomposableModifier.fillMaxWidth().height(100.dp),
+                    appearance = DomposableSurfaceAppearance(container = DomposableColor(0xFFDCE9E1)),
+                ) {}
+            }
+            DomposablePillNavigationBar(
+                items =
+                    items.map { item ->
+                        DomposablePillNavigationItem(
+                            key = item.label,
+                            label = item.label,
+                            icon = { DomposableText(item.symbol) },
+                        )
+                    },
+                selectedKey = items[selected].label,
+                onSelect = { key -> selected = items.indexOfFirst { it.label == key } },
+                label = "Floating navigation example",
+                motionEnabled = false,
+            )
+        }
+    }
     DomposableTabs(listOf("Home", "Saved", "Account"), selected, { selected = it })
     DomposableTabs(listOf("Overview", "Activity", "Documents"), selected, {
         selected = it
