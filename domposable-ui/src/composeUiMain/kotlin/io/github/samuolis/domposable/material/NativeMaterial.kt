@@ -572,14 +572,14 @@ internal actual fun RenderDomposableSlider(
             remember(
                 props.range,
                 props.steps,
-            ) { androidx.compose.material3.SliderState(props.value, props.steps, valueRange = props.range) }
-        state.onValueChange = changeValue
+            ) { androidx.compose.material3.SliderState(props.value, props.steps, trackRange = props.range) }
         LaunchedEffect(props.value, state) { if (state.value != props.value) state.value = props.value }
         androidx.compose.material3.VerticalSlider(
             state = state,
+            onValueChange = changeValue,
             modifier = sliderModifier,
             enabled = enabled,
-            reverseDirection = !props.topToBottom,
+            topToBottom = props.topToBottom,
             colors = appearance.nativeSliderColors(),
         )
     } else {

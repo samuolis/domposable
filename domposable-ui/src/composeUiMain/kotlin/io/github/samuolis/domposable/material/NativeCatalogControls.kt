@@ -2129,7 +2129,9 @@ internal fun NativeNavigationBar(
                         colors =
                             ShortNavigationBarItemDefaults.colors(
                                 selectedIconColor = item.selectedContent?.nativeColor() ?: Color.Unspecified,
-                                selectedTextColor =
+                                selectedTextColorTopIconPosition =
+                                    item.selectedContent?.nativeColor() ?: Color.Unspecified,
+                                selectedTextColorStartIconPosition =
                                     item.selectedContent?.nativeColor() ?: Color.Unspecified,
                                 selectedIndicatorColor =
                                     (

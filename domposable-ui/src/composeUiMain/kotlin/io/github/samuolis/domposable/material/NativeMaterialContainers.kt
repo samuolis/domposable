@@ -795,7 +795,8 @@ internal fun NativeWideNavigationRailItem(
         colors =
             androidx.compose.material3.WideNavigationRailItemDefaults.colors(
                 selectedIconColor = resolved.selectedContent,
-                selectedTextColor = resolved.selectedContent,
+                selectedTextColorTopIconPosition = resolved.selectedContent,
+                selectedTextColorStartIconPosition = resolved.selectedContent,
                 selectedIndicatorColor = resolved.selectedContainer,
                 unselectedIconColor = resolved.content,
                 unselectedTextColor = resolved.content,

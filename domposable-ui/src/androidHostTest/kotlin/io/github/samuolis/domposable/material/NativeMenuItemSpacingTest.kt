@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.CheckableDropdownMenuItem
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -124,7 +126,7 @@ private fun RawMenuItem(
         }
 
         MenuItemKind.Checked -> {
-            DropdownMenuItem(
+            CheckableDropdownMenuItem(
                 checked = false,
                 shapes = MenuDefaults.itemShapes(shape = MenuDefaults.middleItemShape),
                 onCheckedChange = {},
@@ -137,7 +139,7 @@ private fun RawMenuItem(
         }
 
         MenuItemKind.Selected -> {
-            DropdownMenuItem(
+            SelectableDropdownMenuItem(
                 selected = false,
                 shapes = MenuDefaults.itemShapes(shape = MenuDefaults.middleItemShape),
                 onClick = {},
