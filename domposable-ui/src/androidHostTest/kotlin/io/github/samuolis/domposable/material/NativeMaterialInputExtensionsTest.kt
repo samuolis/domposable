@@ -63,11 +63,11 @@ class NativeMaterialInputExtensionsTest {
         compose.runOnIdle {
             val resolved = requireNotNull(colors)
             assertEquals(0xFF112233.toInt(), resolved.containerColor.toArgb())
-            assertEquals(0xFF223344.toInt(), resolved.unselectedContentColor.toArgb())
+            assertEquals(0xFF223344.toInt(), resolved.contentColor.toArgb())
             assertEquals(0xFF334455.toInt(), resolved.selectedContentColor.toArgb())
             val disabled = requireNotNull(disabledColors)
             assertEquals(0xFF445566.toInt(), disabled.containerColor.toArgb())
-            assertEquals(0xFF556677.toInt(), disabled.unselectedContentColor.toArgb())
+            assertEquals(0xFF556677.toInt(), disabled.contentColor.toArgb())
             assertEquals(0xFF556677.toInt(), disabled.selectedContentColor.toArgb())
         }
     }

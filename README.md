@@ -40,7 +40,7 @@ Domposable is used in [Podiumas](https://podiumas.eu), a live sports tournament 
 
 Use components directly with Compose state, an existing ViewModel, Metro, Koin or another DI container. You do not need application KSP setup or a screen registry to use the components. Existing frameworks can also [reuse the generator with their own annotations and hosts](docs/screens.md#existing-annotations-and-application-hosts).
 
-The core uses stable Compose Multiplatform. Native controls currently use Material 3 alpha APIs. See [tested versions and platform boundaries](docs/compatibility.md).
+The core uses stable Compose Multiplatform. Native controls use the stable Material 3 artifact, including selected experimental Expressive APIs. See [tested versions and platform boundaries](docs/compatibility.md).
 
 > [!NOTE]
 > This README describes `main`. Choose a published version from [Releases](https://github.com/samuolis/domposable/releases). Before 1.0, minor releases may change APIs. Check the [migration guide](docs/migration.md) when upgrading.
