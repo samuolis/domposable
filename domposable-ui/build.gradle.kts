@@ -71,6 +71,7 @@ kotlin {
                 dependencies {
                     api(libs.compose.ui)
                     api(libs.compose.foundation)
+                    implementation(libs.pill)
                     implementation(libs.material3)
                     implementation(libs.coil.compose)
                     implementation(libs.coil.network.ktor)
