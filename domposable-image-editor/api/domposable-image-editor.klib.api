@@ -80,8 +80,10 @@ final class io.github.samuolis.domposable.editor/EditorAspectRatio { // io.githu
 }
 
 final class io.github.samuolis.domposable.editor/EditorToolbarLabels { // io.github.samuolis.domposable.editor/EditorToolbarLabels|null[0]
-    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String, kotlin/String, kotlin/String) // io.github.samuolis.domposable.editor/EditorToolbarLabels.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String, kotlin/String, kotlin/String, kotlin/String) // io.github.samuolis.domposable.editor/EditorToolbarLabels.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
 
+    final val adjust // io.github.samuolis.domposable.editor/EditorToolbarLabels.adjust|{}adjust[0]
+        final fun <get-adjust>(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.adjust.<get-adjust>|<get-adjust>(){}[0]
     final val aspect // io.github.samuolis.domposable.editor/EditorToolbarLabels.aspect|{}aspect[0]
         final fun <get-aspect>(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.aspect.<get-aspect>|<get-aspect>(){}[0]
     final val flip // io.github.samuolis.domposable.editor/EditorToolbarLabels.flip|{}flip[0]
@@ -101,7 +103,8 @@ final class io.github.samuolis.domposable.editor/EditorToolbarLabels { // io.git
     final fun component4(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.component4|component4(){}[0]
     final fun component5(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.component5|component5(){}[0]
     final fun component6(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.component6|component6(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): io.github.samuolis.domposable.editor/EditorToolbarLabels // io.github.samuolis.domposable.editor/EditorToolbarLabels.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
+    final fun component7(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.component7|component7(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): io.github.samuolis.domposable.editor/EditorToolbarLabels // io.github.samuolis.domposable.editor/EditorToolbarLabels.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.samuolis.domposable.editor/EditorToolbarLabels.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.samuolis.domposable.editor/EditorToolbarLabels.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.toString|toString(){}[0]

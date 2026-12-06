@@ -75,16 +75,18 @@ public final class io/github/samuolis/domposable/editor/EditorImage_composeKt {
 
 public final class io/github/samuolis/domposable/editor/EditorToolbarLabels {
 	public static final field $stable I
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
 	public final fun component5 ()Ljava/lang/String;
 	public final fun component6 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/samuolis/domposable/editor/EditorToolbarLabels;
-	public static synthetic fun copy$default (Lio/github/samuolis/domposable/editor/EditorToolbarLabels;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/samuolis/domposable/editor/EditorToolbarLabels;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/samuolis/domposable/editor/EditorToolbarLabels;
+	public static synthetic fun copy$default (Lio/github/samuolis/domposable/editor/EditorToolbarLabels;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/samuolis/domposable/editor/EditorToolbarLabels;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdjust ()Ljava/lang/String;
 	public final fun getAspect ()Ljava/lang/String;
 	public final fun getFlip ()Ljava/lang/String;
 	public final fun getHorizontalPosition ()Ljava/lang/String;

@@ -30,6 +30,7 @@ fun PhotoEditor(
                 "Aspect ratio",
                 "Rotate right",
                 "Flip horizontal",
+                "Adjust",
                 "Zoom",
                 "Horizontal position",
                 "Vertical position",

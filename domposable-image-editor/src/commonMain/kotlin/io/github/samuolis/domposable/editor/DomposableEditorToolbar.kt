@@ -1,18 +1,26 @@
 package io.github.samuolis.domposable.editor
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import io.github.samuolis.domposable.foundation.DomposableAlignment
 import io.github.samuolis.domposable.foundation.DomposableButtonStyle
 import io.github.samuolis.domposable.foundation.DomposableTextStyle
 import io.github.samuolis.domposable.foundation.dp
 import io.github.samuolis.domposable.ui.DomposableArrangement
 import io.github.samuolis.domposable.ui.DomposableButton
 import io.github.samuolis.domposable.ui.DomposableColumn
+import io.github.samuolis.domposable.ui.DomposableFloatingToolbar
 import io.github.samuolis.domposable.ui.DomposableFlowRow
+import io.github.samuolis.domposable.ui.DomposableIcon
+import io.github.samuolis.domposable.ui.DomposableIconButton
 import io.github.samuolis.domposable.ui.DomposableModifier
 import io.github.samuolis.domposable.ui.DomposableRadioButton
 import io.github.samuolis.domposable.ui.DomposableSlider
 import io.github.samuolis.domposable.ui.DomposableText
+import io.github.samuolis.domposable.ui.DomposableVectorIcon
 import io.github.samuolis.domposable.ui.fillMaxWidth
 import kotlin.random.Random
 
@@ -29,12 +37,25 @@ data class EditorToolbarLabels(
     val aspect: String,
     val rotate: String,
     val flip: String,
+    val adjust: String,
     val zoom: String,
     val horizontalPosition: String,
     val verticalPosition: String,
 )
 
-/** Keyboard-accessible controls for the same state as the touch viewport. */
+private enum class EditorPanel { Ratios, Adjustments }
+
+private val rotateIcon =
+    DomposableVectorIcon(
+        "M12 4a8 8 0 0 1 6 2.7V3h2v7h-7V8h3.9A6 6 0 1 0 18 13h2a8 8 0 1 1-8-9z",
+    )
+private val flipIcon =
+    DomposableVectorIcon(
+        "M11 3h2v3h-2zm0 5h2v3h-2zm0 5h2v3h-2zm0 5h2v3h-2zM2 18l7-12v12zm13 0V6l7 12zm2-2h1.5L17 13.4z",
+        evenOdd = true,
+    )
+
+/** Keeps framing visible while the user chooses a ratio or opens the keyboard-accessible adjustments. */
 @Composable
 fun DomposableEditorToolbar(
     editor: DomposableImageEditorState,
@@ -43,28 +64,79 @@ fun DomposableEditorToolbar(
     enabled: Boolean = true,
 ) {
     val crop = editor.crop
+    var panel by remember(editor) { mutableStateOf<EditorPanel?>(null) }
     val group = remember(editor) { "image-aspect-${Random.nextLong()}" }
-    DomposableColumn(modifier = DomposableModifier.fillMaxWidth(), gap = 6.dp) {
-        DomposableText(labels.aspect, style = DomposableTextStyle.Label)
-        DomposableFlowRow(gap = 6.dp, arrangement = DomposableArrangement.Center) {
-            ratios.forEach { ratio ->
-                DomposableRadioButton(
-                    selected = crop.aspectRatio == ratio.ratio,
-                    onClick = { crop.selectAspectRatio(ratio.ratio) },
-                    label = ratio.label,
-                    groupName = group,
+    val ratioLabel = ratios.firstOrNull { it.ratio == crop.aspectRatio }?.label ?: labels.aspect
+    DomposableColumn(modifier = DomposableModifier.fillMaxWidth(), gap = 6.dp, alignment = DomposableAlignment.Center) {
+        when (panel) {
+            EditorPanel.Ratios -> {
+                DomposableFlowRow(gap = 6.dp, arrangement = DomposableArrangement.Center) {
+                    ratios.forEach { ratio ->
+                        DomposableRadioButton(
+                            selected = crop.aspectRatio == ratio.ratio,
+                            onClick = {
+                                crop.selectAspectRatio(ratio.ratio)
+                                panel = null
+                            },
+                            label = ratio.label,
+                            groupName = group,
+                            enabled = enabled,
+                        )
+                    }
+                }
+            }
+
+            EditorPanel.Adjustments -> {
+                EditorAdjustments(editor, labels, enabled)
+            }
+
+            null -> {
+                Unit
+            }
+        }
+        DomposableFloatingToolbar(expanded = true) {
+            if (ratios.isNotEmpty()) {
+                DomposableIconButton(
+                    onClick = { panel = if (panel == EditorPanel.Ratios) null else EditorPanel.Ratios },
+                    label = "${labels.aspect} $ratioLabel",
+                    checked = panel == EditorPanel.Ratios,
                     enabled = enabled,
-                )
+                ) { DomposableText(ratioLabel, style = DomposableTextStyle.Label) }
             }
+            DomposableIconButton(
+                editor::rotateRight,
+                labels.rotate,
+                enabled = enabled,
+            ) { DomposableIcon(rotateIcon, null) }
+            DomposableIconButton(
+                editor::flipHorizontal,
+                labels.flip,
+                enabled = enabled,
+            ) { DomposableIcon(flipIcon, null) }
+            DomposableButton(
+                onClick = { panel = if (panel == EditorPanel.Adjustments) null else EditorPanel.Adjustments },
+                enabled = enabled,
+                style =
+                    if (panel ==
+                        EditorPanel.Adjustments
+                    ) {
+                        DomposableButtonStyle.FilledTonal
+                    } else {
+                        DomposableButtonStyle.Text
+                    },
+            ) { DomposableText(labels.adjust) }
         }
-        DomposableFlowRow(gap = 6.dp, arrangement = DomposableArrangement.Center) {
-            DomposableButton(onClick = editor::rotateRight, enabled = enabled, style = DomposableButtonStyle.Text) {
-                DomposableText(labels.rotate)
-            }
-            DomposableButton(onClick = editor::flipHorizontal, enabled = enabled, style = DomposableButtonStyle.Text) {
-                DomposableText(labels.flip)
-            }
-        }
+    }
+}
+
+@Composable
+private fun EditorAdjustments(
+    editor: DomposableImageEditorState,
+    labels: EditorToolbarLabels,
+    enabled: Boolean,
+) {
+    val crop = editor.crop
+    DomposableColumn(modifier = DomposableModifier.fillMaxWidth(), gap = 6.dp) {
         EditorSlider(
             labels.zoom,
             crop.zoom.toFloat(),
