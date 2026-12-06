@@ -57,6 +57,33 @@ Select values must be unique and include the current value. Use an explicit plac
 
 Both previews run `ExtendedComponentCatalog()` from `commonMain`. The platform implementation changes the controls' structure; the selected delivery, address, price range and callbacks come from the same feature. The [HTML/Wasm comparison](compare.md) lets you change the actual viewport width.
 
+## Fixed-frame image cropping
+
+Use `DomposableCropState` with the dimensions of the oriented source image. Its
+`region` is the rectangle to export in source pixels. The viewport applies pan
+and pinch. Connect an accessible slider or button to the same state so the
+editor can also be used without gestures.
+
+```kotlin
+val crop = remember(photoId, sourceWidth, sourceHeight) {
+    DomposableCropState(sourceWidth, sourceHeight, initialAspectRatio = 4.0 / 3)
+}
+
+DomposableCropViewport(crop, DomposableModifier.fillMaxWidth()) { sourceRegion ->
+    PhotoPreview(sourceRegion) // Draw the app's loaded image through this rectangle.
+}
+DomposableSlider(crop.zoom.toFloat(), { crop.zoomTo(it.toDouble()) },
+    label = "Zoom", range = 1f..crop.maxZoom.toFloat())
+DomposableButton("Reset", crop::reset, style = DomposableButtonStyle.Outlined)
+DomposableButton("Done", { saveCrop(crop.region) }, style = DomposableButtonStyle.Filled)
+```
+
+Renderer code can use `DomposableCropImage` with an oriented Compose `ImageBitmap`
+or a loaded browser image URL. Compose callers can rasterize a crop with
+`renderDomposableCrop`. HTML callers can pass the same region to Canvas
+`drawImage`. The app chooses the aspect presets, picker, encoded format and
+output size.
+
 ## Layout arrangements
 
 Rows and columns keep their current start placement by default. Set `arrangement` to place children along the main axis. `gap` is used by `Start`, `Center` and `End`; the `SpaceBetween`, `SpaceAround` and `SpaceEvenly` arrangements distribute the available space between children:
