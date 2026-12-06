@@ -224,9 +224,12 @@ class NativeControlSemanticsTest {
 
     @Test
     fun appBarClosesOverflowWhenActionListShrinks() {
-        val actions = mutableStateOf((1..10).map { index ->
-            DomposableActionItem("action-$index", "Action $index", {})
-        })
+        val actions =
+            mutableStateOf(
+                (1..10).map { index ->
+                    DomposableActionItem("action-$index", "Action $index", {})
+                },
+            )
         compose.setContent {
             DomposableMaterialTheme {
                 Box(Modifier.width(240.composeDp)) {
@@ -234,11 +237,12 @@ class NativeControlSemanticsTest {
                         items = actions.value,
                         label = "Actions",
                         modifier = Modifier.fillMaxWidth().asDomposableModifier(),
-                        customItems = actions.value.map { item ->
-                            DomposableAppBarItemContent(item.key, {
-                                Box(Modifier.size(48.composeDp).semantics { contentDescription = item.label })
-                            })
-                        },
+                        customItems =
+                            actions.value.map { item ->
+                                DomposableAppBarItemContent(item.key, {
+                                    Box(Modifier.size(48.composeDp).semantics { contentDescription = item.label })
+                                })
+                            },
                     )
                 }
             }
@@ -248,9 +252,10 @@ class NativeControlSemanticsTest {
         compose.onNodeWithText("Action 10").assertIsDisplayed()
 
         compose.runOnIdle {
-            actions.value = (1..2).map { index ->
-                DomposableActionItem("action-$index", "Action $index", {})
-            }
+            actions.value =
+                (1..2).map { index ->
+                    DomposableActionItem("action-$index", "Action $index", {})
+                }
         }
         compose.waitForIdle()
 
