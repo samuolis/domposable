@@ -1,0 +1,137 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Alias: ios => [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.samuolis.domposable:domposable-image-editor>
+final enum class io.github.samuolis.domposable.editor/EditorImageFormat : kotlin/Enum<io.github.samuolis.domposable.editor/EditorImageFormat> { // io.github.samuolis.domposable.editor/EditorImageFormat|null[0]
+    enum entry Jpeg // io.github.samuolis.domposable.editor/EditorImageFormat.Jpeg|null[0]
+    enum entry Png // io.github.samuolis.domposable.editor/EditorImageFormat.Png|null[0]
+    enum entry Webp // io.github.samuolis.domposable.editor/EditorImageFormat.Webp|null[0]
+
+    final val entries // io.github.samuolis.domposable.editor/EditorImageFormat.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.samuolis.domposable.editor/EditorImageFormat> // io.github.samuolis.domposable.editor/EditorImageFormat.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val mimeType // io.github.samuolis.domposable.editor/EditorImageFormat.mimeType|{}mimeType[0]
+        final fun <get-mimeType>(): kotlin/String // io.github.samuolis.domposable.editor/EditorImageFormat.mimeType.<get-mimeType>|<get-mimeType>(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.samuolis.domposable.editor/EditorImageFormat // io.github.samuolis.domposable.editor/EditorImageFormat.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.samuolis.domposable.editor/EditorImageFormat> // io.github.samuolis.domposable.editor/EditorImageFormat.values|values#static(){}[0]
+}
+
+final class io.github.samuolis.domposable.editor/DomposableEditorImage { // io.github.samuolis.domposable.editor/DomposableEditorImage|null[0]
+    final val height // io.github.samuolis.domposable.editor/DomposableEditorImage.height|{}height[0]
+        final fun <get-height>(): kotlin/Int // io.github.samuolis.domposable.editor/DomposableEditorImage.height.<get-height>|<get-height>(){}[0]
+    final val width // io.github.samuolis.domposable.editor/DomposableEditorImage.width|{}width[0]
+        final fun <get-width>(): kotlin/Int // io.github.samuolis.domposable.editor/DomposableEditorImage.width.<get-width>|<get-width>(){}[0]
+}
+
+final class io.github.samuolis.domposable.editor/DomposableEditorSession { // io.github.samuolis.domposable.editor/DomposableEditorSession|null[0]
+    final var editor // io.github.samuolis.domposable.editor/DomposableEditorSession.editor|{}editor[0]
+        final fun <get-editor>(): io.github.samuolis.domposable.editor/DomposableImageEditorState? // io.github.samuolis.domposable.editor/DomposableEditorSession.editor.<get-editor>|<get-editor>(){}[0]
+    final var saving // io.github.samuolis.domposable.editor/DomposableEditorSession.saving|{}saving[0]
+        final fun <get-saving>(): kotlin/Boolean // io.github.samuolis.domposable.editor/DomposableEditorSession.saving.<get-saving>|<get-saving>(){}[0]
+
+    final fun confirm(io.github.samuolis.domposable.editor/EditorImageFormat, kotlin/Int, kotlin/Int, kotlin.coroutines/SuspendFunction1<io.github.samuolis.domposable.editor/EditedImage, kotlin/Unit>) // io.github.samuolis.domposable.editor/DomposableEditorSession.confirm|confirm(io.github.samuolis.domposable.editor.EditorImageFormat;kotlin.Int;kotlin.Int;kotlin.coroutines.SuspendFunction1<io.github.samuolis.domposable.editor.EditedImage,kotlin.Unit>){}[0]
+}
+
+final class io.github.samuolis.domposable.editor/DomposableImageEditorState { // io.github.samuolis.domposable.editor/DomposableImageEditorState|null[0]
+    constructor <init>(io.github.samuolis.domposable.editor/DomposableEditorImage, kotlin/Double, kotlin/Double = ...) // io.github.samuolis.domposable.editor/DomposableImageEditorState.<init>|<init>(io.github.samuolis.domposable.editor.DomposableEditorImage;kotlin.Double;kotlin.Double){}[0]
+
+    final val image // io.github.samuolis.domposable.editor/DomposableImageEditorState.image|{}image[0]
+        final fun <get-image>(): io.github.samuolis.domposable.editor/DomposableEditorImage // io.github.samuolis.domposable.editor/DomposableImageEditorState.image.<get-image>|<get-image>(){}[0]
+
+    final var crop // io.github.samuolis.domposable.editor/DomposableImageEditorState.crop|{}crop[0]
+        final fun <get-crop>(): io.github.samuolis.domposable.ui/DomposableCropState // io.github.samuolis.domposable.editor/DomposableImageEditorState.crop.<get-crop>|<get-crop>(){}[0]
+
+    final fun flipHorizontal() // io.github.samuolis.domposable.editor/DomposableImageEditorState.flipHorizontal|flipHorizontal(){}[0]
+    final fun reset() // io.github.samuolis.domposable.editor/DomposableImageEditorState.reset|reset(){}[0]
+    final fun rotateRight() // io.github.samuolis.domposable.editor/DomposableImageEditorState.rotateRight|rotateRight(){}[0]
+    final suspend fun export(io.github.samuolis.domposable.editor/EditorImageFormat, kotlin/Int, kotlin/Int = ...): io.github.samuolis.domposable.editor/EditedImage // io.github.samuolis.domposable.editor/DomposableImageEditorState.export|export(io.github.samuolis.domposable.editor.EditorImageFormat;kotlin.Int;kotlin.Int){}[0]
+}
+
+final class io.github.samuolis.domposable.editor/EditedImage { // io.github.samuolis.domposable.editor/EditedImage|null[0]
+    final val bytes // io.github.samuolis.domposable.editor/EditedImage.bytes|{}bytes[0]
+        final fun <get-bytes>(): kotlin/ByteArray // io.github.samuolis.domposable.editor/EditedImage.bytes.<get-bytes>|<get-bytes>(){}[0]
+    final val height // io.github.samuolis.domposable.editor/EditedImage.height|{}height[0]
+        final fun <get-height>(): kotlin/Int // io.github.samuolis.domposable.editor/EditedImage.height.<get-height>|<get-height>(){}[0]
+    final val mimeType // io.github.samuolis.domposable.editor/EditedImage.mimeType|{}mimeType[0]
+        final fun <get-mimeType>(): kotlin/String // io.github.samuolis.domposable.editor/EditedImage.mimeType.<get-mimeType>|<get-mimeType>(){}[0]
+    final val width // io.github.samuolis.domposable.editor/EditedImage.width|{}width[0]
+        final fun <get-width>(): kotlin/Int // io.github.samuolis.domposable.editor/EditedImage.width.<get-width>|<get-width>(){}[0]
+}
+
+final class io.github.samuolis.domposable.editor/EditorAspectRatio { // io.github.samuolis.domposable.editor/EditorAspectRatio|null[0]
+    constructor <init>(kotlin/String, kotlin/Double) // io.github.samuolis.domposable.editor/EditorAspectRatio.<init>|<init>(kotlin.String;kotlin.Double){}[0]
+
+    final val label // io.github.samuolis.domposable.editor/EditorAspectRatio.label|{}label[0]
+        final fun <get-label>(): kotlin/String // io.github.samuolis.domposable.editor/EditorAspectRatio.label.<get-label>|<get-label>(){}[0]
+    final val ratio // io.github.samuolis.domposable.editor/EditorAspectRatio.ratio|{}ratio[0]
+        final fun <get-ratio>(): kotlin/Double // io.github.samuolis.domposable.editor/EditorAspectRatio.ratio.<get-ratio>|<get-ratio>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.samuolis.domposable.editor/EditorAspectRatio.component1|component1(){}[0]
+    final fun component2(): kotlin/Double // io.github.samuolis.domposable.editor/EditorAspectRatio.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/Double = ...): io.github.samuolis.domposable.editor/EditorAspectRatio // io.github.samuolis.domposable.editor/EditorAspectRatio.copy|copy(kotlin.String;kotlin.Double){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.samuolis.domposable.editor/EditorAspectRatio.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.samuolis.domposable.editor/EditorAspectRatio.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.samuolis.domposable.editor/EditorAspectRatio.toString|toString(){}[0]
+}
+
+final class io.github.samuolis.domposable.editor/EditorToolbarLabels { // io.github.samuolis.domposable.editor/EditorToolbarLabels|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String, kotlin/String, kotlin/String, kotlin/String) // io.github.samuolis.domposable.editor/EditorToolbarLabels.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
+
+    final val adjust // io.github.samuolis.domposable.editor/EditorToolbarLabels.adjust|{}adjust[0]
+        final fun <get-adjust>(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.adjust.<get-adjust>|<get-adjust>(){}[0]
+    final val aspect // io.github.samuolis.domposable.editor/EditorToolbarLabels.aspect|{}aspect[0]
+        final fun <get-aspect>(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.aspect.<get-aspect>|<get-aspect>(){}[0]
+    final val flip // io.github.samuolis.domposable.editor/EditorToolbarLabels.flip|{}flip[0]
+        final fun <get-flip>(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.flip.<get-flip>|<get-flip>(){}[0]
+    final val horizontalPosition // io.github.samuolis.domposable.editor/EditorToolbarLabels.horizontalPosition|{}horizontalPosition[0]
+        final fun <get-horizontalPosition>(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.horizontalPosition.<get-horizontalPosition>|<get-horizontalPosition>(){}[0]
+    final val rotate // io.github.samuolis.domposable.editor/EditorToolbarLabels.rotate|{}rotate[0]
+        final fun <get-rotate>(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.rotate.<get-rotate>|<get-rotate>(){}[0]
+    final val verticalPosition // io.github.samuolis.domposable.editor/EditorToolbarLabels.verticalPosition|{}verticalPosition[0]
+        final fun <get-verticalPosition>(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.verticalPosition.<get-verticalPosition>|<get-verticalPosition>(){}[0]
+    final val zoom // io.github.samuolis.domposable.editor/EditorToolbarLabels.zoom|{}zoom[0]
+        final fun <get-zoom>(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.zoom.<get-zoom>|<get-zoom>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.component2|component2(){}[0]
+    final fun component3(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.component3|component3(){}[0]
+    final fun component4(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.component4|component4(){}[0]
+    final fun component5(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.component5|component5(){}[0]
+    final fun component6(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.component6|component6(){}[0]
+    final fun component7(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.component7|component7(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): io.github.samuolis.domposable.editor/EditorToolbarLabels // io.github.samuolis.domposable.editor/EditorToolbarLabels.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.samuolis.domposable.editor/EditorToolbarLabels.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.samuolis.domposable.editor/EditorToolbarLabels.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.samuolis.domposable.editor/EditorToolbarLabels.toString|toString(){}[0]
+}
+
+final val io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_DomposableEditorImage$stableprop // io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_DomposableEditorImage$stableprop|#static{}io_github_samuolis_domposable_editor_DomposableEditorImage$stableprop[0]
+final val io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_DomposableEditorSession$stableprop // io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_DomposableEditorSession$stableprop|#static{}io_github_samuolis_domposable_editor_DomposableEditorSession$stableprop[0]
+final val io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_DomposableImageEditorState$stableprop // io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_DomposableImageEditorState$stableprop|#static{}io_github_samuolis_domposable_editor_DomposableImageEditorState$stableprop[0]
+final val io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_EditedImage$stableprop // io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_EditedImage$stableprop|#static{}io_github_samuolis_domposable_editor_EditedImage$stableprop[0]
+final val io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_EditorAspectRatio$stableprop // io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_EditorAspectRatio$stableprop|#static{}io_github_samuolis_domposable_editor_EditorAspectRatio$stableprop[0]
+final val io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_EditorToolbarLabels$stableprop // io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_EditorToolbarLabels$stableprop|#static{}io_github_samuolis_domposable_editor_EditorToolbarLabels$stableprop[0]
+
+final fun io.github.samuolis.domposable.editor/DomposableEditorToolbar(io.github.samuolis.domposable.editor/DomposableImageEditorState, kotlin.collections/List<io.github.samuolis.domposable.editor/EditorAspectRatio>, io.github.samuolis.domposable.editor/EditorToolbarLabels, kotlin/Boolean, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // io.github.samuolis.domposable.editor/DomposableEditorToolbar|DomposableEditorToolbar(io.github.samuolis.domposable.editor.DomposableImageEditorState;kotlin.collections.List<io.github.samuolis.domposable.editor.EditorAspectRatio>;io.github.samuolis.domposable.editor.EditorToolbarLabels;kotlin.Boolean;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.samuolis.domposable.editor/DomposableImageEditor(io.github.samuolis.domposable.editor/DomposableImageEditorState, kotlin/String, io.github.samuolis.domposable.ui/DomposableModifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // io.github.samuolis.domposable.editor/DomposableImageEditor|DomposableImageEditor(io.github.samuolis.domposable.editor.DomposableImageEditorState;kotlin.String;io.github.samuolis.domposable.ui.DomposableModifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_DomposableEditorImage$stableprop_getter(): kotlin/Int // io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_DomposableEditorImage$stableprop_getter|io_github_samuolis_domposable_editor_DomposableEditorImage$stableprop_getter(){}[0]
+final fun io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_DomposableEditorSession$stableprop_getter(): kotlin/Int // io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_DomposableEditorSession$stableprop_getter|io_github_samuolis_domposable_editor_DomposableEditorSession$stableprop_getter(){}[0]
+final fun io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_DomposableImageEditorState$stableprop_getter(): kotlin/Int // io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_DomposableImageEditorState$stableprop_getter|io_github_samuolis_domposable_editor_DomposableImageEditorState$stableprop_getter(){}[0]
+final fun io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_EditedImage$stableprop_getter(): kotlin/Int // io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_EditedImage$stableprop_getter|io_github_samuolis_domposable_editor_EditedImage$stableprop_getter(){}[0]
+final fun io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_EditorAspectRatio$stableprop_getter(): kotlin/Int // io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_EditorAspectRatio$stableprop_getter|io_github_samuolis_domposable_editor_EditorAspectRatio$stableprop_getter(){}[0]
+final fun io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_EditorToolbarLabels$stableprop_getter(): kotlin/Int // io.github.samuolis.domposable.editor/io_github_samuolis_domposable_editor_EditorToolbarLabels$stableprop_getter|io_github_samuolis_domposable_editor_EditorToolbarLabels$stableprop_getter(){}[0]
+final fun io.github.samuolis.domposable.editor/rememberDomposableEditorSession(kotlin/Any, kotlin/Double, kotlin/Double, kotlin/Function1<kotlin/Exception, kotlin/Unit>, kotlin.coroutines/SuspendFunction0<io.github.samuolis.domposable.editor/DomposableEditorImage>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): io.github.samuolis.domposable.editor/DomposableEditorSession // io.github.samuolis.domposable.editor/rememberDomposableEditorSession|rememberDomposableEditorSession(kotlin.Any;kotlin.Double;kotlin.Double;kotlin.Function1<kotlin.Exception,kotlin.Unit>;kotlin.coroutines.SuspendFunction0<io.github.samuolis.domposable.editor.DomposableEditorImage>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+
+// Targets: [ios, wasmJs]
+final fun io.github.samuolis.domposable.editor/domposableEditorImage(androidx.compose.ui.graphics/ImageBitmap): io.github.samuolis.domposable.editor/DomposableEditorImage // io.github.samuolis.domposable.editor/domposableEditorImage|domposableEditorImage(androidx.compose.ui.graphics.ImageBitmap){}[0]
+
+// Targets: [ios, wasmJs]
+final suspend fun io.github.samuolis.domposable.editor/loadDomposableEditorImage(kotlin/Any, coil3/ImageLoader, coil3/PlatformContext): io.github.samuolis.domposable.editor/DomposableEditorImage // io.github.samuolis.domposable.editor/loadDomposableEditorImage|loadDomposableEditorImage(kotlin.Any;coil3.ImageLoader;coil3.PlatformContext){}[0]
+
+// Targets: [js]
+final suspend fun io.github.samuolis.domposable.editor/loadDomposableEditorImage(kotlin/String): io.github.samuolis.domposable.editor/DomposableEditorImage // io.github.samuolis.domposable.editor/loadDomposableEditorImage|loadDomposableEditorImage(kotlin.String){}[0]

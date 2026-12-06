@@ -1,0 +1,99 @@
+public final class io/github/samuolis/domposable/editor/DomposableEditorImage {
+	public static final field $stable I
+	public final fun getHeight ()I
+	public final fun getWidth ()I
+}
+
+public final class io/github/samuolis/domposable/editor/DomposableEditorSession {
+	public static final field $stable I
+	public final fun confirm (Lio/github/samuolis/domposable/editor/EditorImageFormat;IILkotlin/jvm/functions/Function2;)V
+	public final fun getEditor ()Lio/github/samuolis/domposable/editor/DomposableImageEditorState;
+	public final fun getSaving ()Z
+}
+
+public final class io/github/samuolis/domposable/editor/DomposableEditorSessionKt {
+	public static final fun rememberDomposableEditorSession (Ljava/lang/Object;DDLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Lio/github/samuolis/domposable/editor/DomposableEditorSession;
+}
+
+public final class io/github/samuolis/domposable/editor/DomposableEditorToolbarKt {
+	public static final fun DomposableEditorToolbar (Lio/github/samuolis/domposable/editor/DomposableImageEditorState;Ljava/util/List;Lio/github/samuolis/domposable/editor/EditorToolbarLabels;ZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/samuolis/domposable/editor/DomposableImageEditorKt {
+	public static final fun DomposableImageEditor (Lio/github/samuolis/domposable/editor/DomposableImageEditorState;Ljava/lang/String;Lio/github/samuolis/domposable/ui/DomposableModifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class io/github/samuolis/domposable/editor/DomposableImageEditorState {
+	public static final field $stable I
+	public fun <init> (Lio/github/samuolis/domposable/editor/DomposableEditorImage;DD)V
+	public synthetic fun <init> (Lio/github/samuolis/domposable/editor/DomposableEditorImage;DDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun export (Lio/github/samuolis/domposable/editor/EditorImageFormat;IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun export$default (Lio/github/samuolis/domposable/editor/DomposableImageEditorState;Lio/github/samuolis/domposable/editor/EditorImageFormat;IILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun flipHorizontal ()V
+	public final fun getCrop ()Lio/github/samuolis/domposable/ui/DomposableCropState;
+	public final fun getImage ()Lio/github/samuolis/domposable/editor/DomposableEditorImage;
+	public final fun reset ()V
+	public final fun rotateRight ()V
+}
+
+public final class io/github/samuolis/domposable/editor/EditedImage {
+	public static final field $stable I
+	public final fun getBytes ()[B
+	public final fun getHeight ()I
+	public final fun getMimeType ()Ljava/lang/String;
+	public final fun getWidth ()I
+}
+
+public final class io/github/samuolis/domposable/editor/EditorAspectRatio {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;D)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun copy (Ljava/lang/String;D)Lio/github/samuolis/domposable/editor/EditorAspectRatio;
+	public static synthetic fun copy$default (Lio/github/samuolis/domposable/editor/EditorAspectRatio;Ljava/lang/String;DILjava/lang/Object;)Lio/github/samuolis/domposable/editor/EditorAspectRatio;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getRatio ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/samuolis/domposable/editor/EditorImageFormat : java/lang/Enum {
+	public static final field Jpeg Lio/github/samuolis/domposable/editor/EditorImageFormat;
+	public static final field Png Lio/github/samuolis/domposable/editor/EditorImageFormat;
+	public static final field Webp Lio/github/samuolis/domposable/editor/EditorImageFormat;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getMimeType ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/samuolis/domposable/editor/EditorImageFormat;
+	public static fun values ()[Lio/github/samuolis/domposable/editor/EditorImageFormat;
+}
+
+public final class io/github/samuolis/domposable/editor/EditorImage_composeKt {
+	public static final fun domposableEditorImage (Landroidx/compose/ui/graphics/ImageBitmap;)Lio/github/samuolis/domposable/editor/DomposableEditorImage;
+	public static final fun loadDomposableEditorImage (Ljava/lang/Object;Lcoil3/ImageLoader;Lcoil3/PlatformContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/samuolis/domposable/editor/EditorToolbarLabels {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/samuolis/domposable/editor/EditorToolbarLabels;
+	public static synthetic fun copy$default (Lio/github/samuolis/domposable/editor/EditorToolbarLabels;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/samuolis/domposable/editor/EditorToolbarLabels;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdjust ()Ljava/lang/String;
+	public final fun getAspect ()Ljava/lang/String;
+	public final fun getFlip ()Ljava/lang/String;
+	public final fun getHorizontalPosition ()Ljava/lang/String;
+	public final fun getRotate ()Ljava/lang/String;
+	public final fun getVerticalPosition ()Ljava/lang/String;
+	public final fun getZoom ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

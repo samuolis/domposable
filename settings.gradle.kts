@@ -24,6 +24,7 @@ include(
     ":domposable-rive",
     ":domposable-design-material",
     ":domposable-adaptive",
+    ":domposable-image-editor",
     ":domposable-screens",
     ":domposable-navigation3",
     ":domposable-lifecycle-viewmodel",

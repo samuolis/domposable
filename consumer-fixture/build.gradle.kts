@@ -63,6 +63,7 @@ kotlin {
                         "rive",
                         "design-material",
                         "adaptive",
+                        "image-editor",
                         "screens",
                         "navigation3",
                         "lifecycle-viewmodel",
@@ -74,6 +75,7 @@ kotlin {
                     implementation(project(":domposable-rive"))
                     implementation(project(":domposable-navigation3"))
                     implementation(project(":domposable-adaptive"))
+                    implementation(project(":domposable-image-editor"))
                     implementation(project(":domposable-lifecycle-viewmodel"))
                 }
             }
