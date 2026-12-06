@@ -274,7 +274,7 @@ jobs:
       - name: Build and exercise the iOS demo
         run: |
           python scripts/ci/generate_xcode_project.py
-          ./gradlew :demo:linkDebugFrameworkIosSimulatorArm64 --console=plain
+          ./gradlew :domposable-image-editor:iosSimulatorArm64Test :demo:linkDebugFrameworkIosSimulatorArm64 --console=plain
           python scripts/ci/ios_test.py --interactions
           ./gradlew :koin-example:linkReleaseFrameworkIosSimulatorArm64 --console=plain
           python scripts/ci/ios_test.py --starter

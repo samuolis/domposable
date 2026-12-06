@@ -11,6 +11,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 
@@ -33,7 +34,8 @@ class DomposableEditorSession internal constructor(
         val current = editor ?: return
         if (saving) return
         saving = true
-        scope.launch {
+        // Capture the exact visible frame before any later pointer event can change it.
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
             try {
                 val image = current.export(format, maxEdge, quality)
                 ensureActive()
