@@ -3,7 +3,9 @@ package io.github.samuolis.domposable.material
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
@@ -11,13 +13,20 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.isPopup
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import io.github.samuolis.domposable.foundation.DomposableOrientation
 import io.github.samuolis.domposable.foundation.dp
@@ -30,6 +39,7 @@ import io.github.samuolis.domposable.ui.DomposableRadioButton
 import io.github.samuolis.domposable.ui.DomposableRangeSlider
 import io.github.samuolis.domposable.ui.DomposableSlider
 import io.github.samuolis.domposable.ui.DomposableSwitch
+import io.github.samuolis.domposable.ui.asDomposableModifier
 import io.github.samuolis.domposable.ui.testId
 import org.junit.Rule
 import org.junit.Test
@@ -210,5 +220,43 @@ class NativeControlSemanticsTest {
                 assertEquals(bar.bottom, last.bottom)
             }
         }
+    }
+
+    @Test
+    fun appBarClosesOverflowWhenActionListShrinks() {
+        val actions = mutableStateOf((1..10).map { index ->
+            DomposableActionItem("action-$index", "Action $index", {})
+        })
+        compose.setContent {
+            DomposableMaterialTheme {
+                Box(Modifier.width(240.composeDp)) {
+                    DomposableAppBar(
+                        items = actions.value,
+                        label = "Actions",
+                        modifier = Modifier.fillMaxWidth().asDomposableModifier(),
+                        customItems = actions.value.map { item ->
+                            DomposableAppBarItemContent(item.key, {
+                                Box(Modifier.size(48.composeDp).semantics { contentDescription = item.label })
+                            })
+                        },
+                    )
+                }
+            }
+        }
+
+        compose.onNodeWithContentDescription("More actions").performClick()
+        compose.onNodeWithText("Action 10").assertIsDisplayed()
+
+        compose.runOnIdle {
+            actions.value = (1..2).map { index ->
+                DomposableActionItem("action-$index", "Action $index", {})
+            }
+        }
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Action 10").assertDoesNotExist()
+        compose.onAllNodes(isPopup()).assertCountEquals(0)
+        compose.onNodeWithContentDescription("Action 1").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Action 2").assertIsDisplayed()
     }
 }

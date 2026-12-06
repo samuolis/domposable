@@ -58,6 +58,7 @@ import androidx.compose.material3.rememberWideNavigationRailState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.ui.Modifier
@@ -161,10 +162,13 @@ internal fun NativeAppBar(
             )
         }
     }
-    if (props.orientation == DomposableOrientation.Horizontal) {
-        AppBarRow(modifier = modifier.toComposeModifier(), overflowIndicator = overflow, content = addItems)
-    } else {
-        AppBarColumn(modifier = modifier.toComposeModifier(), overflowIndicator = overflow, content = addItems)
+    // Material retains measured overflow indices until the new actions are measured.
+    key(props.items.size) {
+        if (props.orientation == DomposableOrientation.Horizontal) {
+            AppBarRow(modifier = modifier.toComposeModifier(), overflowIndicator = overflow, content = addItems)
+        } else {
+            AppBarColumn(modifier = modifier.toComposeModifier(), overflowIndicator = overflow, content = addItems)
+        }
     }
 }
 
