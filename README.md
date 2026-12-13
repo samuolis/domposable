@@ -16,6 +16,10 @@ Start with the included Material 3 controls, adapt them to your brand, and wrap 
 
 Domposable is used in [Podiumas](https://podiumas.eu), a live sports tournament app. The examples below show smaller features you can explore and reuse.
 
+The same Material controls on **Android**, **iOS** and **web**, from left to right. The screenshots cycle through actions, selection and feedback.
+
+![Buttons, selection controls and feedback across Android, iOS and HTML](docs/assets/examples/material.gif)
+
 ## Contents
 
 - [Features](#features)
@@ -189,7 +193,11 @@ The optional [public-page exporter](docs/page-export.md) captures HTML, metadata
 
 ### Collections with real table semantics
 
-![The same shared table on Android and the web](docs/assets/examples/collection-table.png)
+Compare grid, row and table layouts on **Android**, **iOS** and **web**, from left to right.
+
+![Collection screenshots cycling through grid, row and table on all three platforms](docs/assets/examples/collection.gif)
+
+[View the static table comparison](docs/assets/examples/collection-table.png)
 
 [Explore large collections →](docs/performance.md)
 
