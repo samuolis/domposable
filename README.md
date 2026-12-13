@@ -14,7 +14,17 @@ Domposable is a Kotlin Multiplatform UI library. Write your components and layou
 
 Start with the included Material 3 controls, adapt them to your brand, and wrap them behind your own component names. Your app keeps its state management, dependency injection and navigation.
 
-Domposable is used in [Podiumas](https://podiumas.eu), a live sports tournament app. The examples below show smaller features you can explore and reuse.
+## Built with Domposable
+
+[Podiumas](https://podiumas.eu/) uses Domposable in production on Android, iOS and the web.
+
+| Android | iOS |
+| :---: | :---: |
+| [![Podiumas Events in the native Android app](docs/assets/examples/podiumas-android.png)](docs/assets/examples/podiumas-android.png) | [![Podiumas Events in the native iOS app](docs/assets/examples/podiumas-ios.png)](docs/assets/examples/podiumas-ios.png) |
+
+**Desktop web**
+
+[![Podiumas Events in a desktop browser](docs/assets/examples/podiumas-desktop.png)](docs/assets/examples/podiumas-desktop.png)
 
 ## Contents
 
@@ -172,6 +182,10 @@ The optional [public-page exporter](docs/page-export.md) captures HTML, metadata
 
 ## Examples
 
+The same Material controls on **Android**, **iOS** and **web**, from left to right. The screenshots cycle through actions, selection and feedback.
+
+![Buttons, selection controls and feedback across Android, iOS and HTML](docs/assets/examples/material.gif)
+
 - [Custom components and modifiers](docs/custom-components.md): shared component APIs, app-owned CSS/HTML decoration and native `drawBehind`. Web adapters can also [attach CSS and attributes directly](docs/modifiers.md#set-html-attributes-in-jsmain).
 - [Component parameter reference](docs/component-reference.md) and [modifier signatures](docs/modifier-reference.md): generated from the current API.
 
@@ -189,7 +203,11 @@ The optional [public-page exporter](docs/page-export.md) captures HTML, metadata
 
 ### Collections with real table semantics
 
-![The same shared table on Android and the web](docs/assets/examples/collection-table.png)
+Compare grid, row and table layouts on **Android**, **iOS** and **web**, from left to right.
+
+![Collection screenshots cycling through grid, row and table on all three platforms](docs/assets/examples/collection.gif)
+
+[View the static table comparison](docs/assets/examples/collection-table.png)
 
 [Explore large collections →](docs/performance.md)
 
