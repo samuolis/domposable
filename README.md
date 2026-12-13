@@ -14,11 +14,11 @@ Domposable is a Kotlin Multiplatform UI library. Write your components and layou
 
 Start with the included Material 3 controls, adapt them to your brand, and wrap them behind your own component names. Your app keeps its state management, dependency injection and navigation.
 
-Domposable is used in [Podiumas](https://podiumas.eu), a live sports tournament app. The examples below show smaller features you can explore and reuse.
+[Podiumas](https://podiumas.eu/) uses Domposable in production. Its event browser shows three columns on desktop and a single column on mobile, with the same sport, location and format filters.
 
-The same Material controls on **Android**, **iOS** and **web**, from left to right. The screenshots cycle through actions, selection and feedback.
-
-![Buttons, selection controls and feedback across Android, iOS and HTML](docs/assets/examples/material.gif)
+| Desktop web | Mobile web |
+| --- | --- |
+| [![Podiumas event grid with filters and tournament cards](docs/assets/examples/podiumas-desktop.png)](docs/assets/examples/podiumas-desktop.png) | [![Podiumas mobile event list with a compact navigation bar](docs/assets/examples/podiumas-mobile.png)](docs/assets/examples/podiumas-mobile.png) |
 
 ## Contents
 
@@ -175,6 +175,10 @@ The optional [public-page exporter](docs/page-export.md) captures HTML, metadata
 [Compatibility, tested versions and platform boundaries →](docs/compatibility.md)
 
 ## Examples
+
+The same Material controls on **Android**, **iOS** and **web**, from left to right. The screenshots cycle through actions, selection and feedback.
+
+![Buttons, selection controls and feedback across Android, iOS and HTML](docs/assets/examples/material.gif)
 
 - [Custom components and modifiers](docs/custom-components.md): shared component APIs, app-owned CSS/HTML decoration and native `drawBehind`. Web adapters can also [attach CSS and attributes directly](docs/modifiers.md#set-html-attributes-in-jsmain).
 - [Component parameter reference](docs/component-reference.md) and [modifier signatures](docs/modifier-reference.md): generated from the current API.
