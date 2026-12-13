@@ -14,31 +14,17 @@ Domposable is a Kotlin Multiplatform UI library. Write your components and layou
 
 Start with the included Material 3 controls, adapt them to your brand, and wrap them behind your own component names. Your app keeps its state management, dependency injection and navigation.
 
-[Podiumas](https://podiumas.eu/) uses Domposable in production. The same Events screen shows upcoming competitions in a single list on Android and iOS and a three-column grid on desktop web.
+## Built with Domposable
 
-| Android · Pixel emulator | iOS · iPhone simulator |
+[Podiumas](https://podiumas.eu/) uses Domposable in production on Android, iOS and the web.
+
+| Android | iOS |
 | :---: | :---: |
 | [![Podiumas Events in the native Android app](docs/assets/examples/podiumas-android.png)](docs/assets/examples/podiumas-android.png) | [![Podiumas Events in the native iOS app](docs/assets/examples/podiumas-ios.png)](docs/assets/examples/podiumas-ios.png) |
 
 **Desktop web**
 
 [![Podiumas Events in a desktop browser](docs/assets/examples/podiumas-desktop.png)](docs/assets/examples/podiumas-desktop.png)
-
-<details>
-<summary>See how the navigation bar minimizes as you scroll</summary>
-
-| Android | iOS |
-| :---: | :---: |
-| ![Android event list with compact navigation](docs/assets/examples/podiumas-android-scrolled.png) | ![iOS event list with compact navigation](docs/assets/examples/podiumas-ios-scrolled.png) |
-
-</details>
-
-<details>
-<summary>See the past-events filter in Lithuanian</summary>
-
-<img src="docs/assets/examples/podiumas-lt.png" width="360" alt="Renginiai with Įvykę selected and the Grand show tournament in Vilnius">
-
-</details>
 
 ## Contents
 
