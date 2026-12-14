@@ -11,6 +11,7 @@ import androidx.compose.material3.SnackbarDefaults
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarVisuals
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -19,9 +20,9 @@ import io.github.samuolis.domposable.foundation.DomposableSurfaceAppearance
 import io.github.samuolis.domposable.ui.DomposableBadgedBoxProps
 import io.github.samuolis.domposable.ui.DomposableModifier
 import io.github.samuolis.domposable.ui.DomposableScrimProps
+import io.github.samuolis.domposable.ui.DomposableSnackbarData
 import io.github.samuolis.domposable.ui.DomposableSnackbarDuration
 import io.github.samuolis.domposable.ui.DomposableSnackbarHostProps
-import io.github.samuolis.domposable.ui.DomposableSnackbarResult
 import io.github.samuolis.domposable.ui.LocalDomposableTokens
 import io.github.samuolis.domposable.ui.toComposeModifier
 
@@ -52,6 +53,21 @@ internal fun NativeScrim(
     }
 }
 
+// Material keeps outgoing items composed after the shared host advances to its next request.
+private class NativeSnackbarVisuals(
+    val request: DomposableSnackbarData,
+) : SnackbarVisuals {
+    override val message = request.message
+    override val actionLabel = request.actionLabel
+    override val withDismissAction = request.withDismissAction
+    override val duration =
+        when (request.duration) {
+            DomposableSnackbarDuration.Short -> SnackbarDuration.Short
+            DomposableSnackbarDuration.Long -> SnackbarDuration.Long
+            DomposableSnackbarDuration.Indefinite -> SnackbarDuration.Indefinite
+        }
+}
+
 @Composable
 internal fun NativeSnackbarHost(
     props: DomposableSnackbarHostProps,
@@ -61,18 +77,7 @@ internal fun NativeSnackbarHost(
     val data = props.state.currentSnackbarData
     LaunchedEffect(data) {
         if (data != null) {
-            val result =
-                state.showSnackbar(
-                    message = data.message,
-                    actionLabel = data.actionLabel,
-                    withDismissAction = data.withDismissAction,
-                    duration =
-                        when (data.duration) {
-                            DomposableSnackbarDuration.Short -> SnackbarDuration.Short
-                            DomposableSnackbarDuration.Long -> SnackbarDuration.Long
-                            DomposableSnackbarDuration.Indefinite -> SnackbarDuration.Indefinite
-                        },
-                )
+            val result = state.showSnackbar(NativeSnackbarVisuals(data))
             if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) {
                 data.performAction()
             } else {
@@ -86,9 +91,8 @@ internal fun NativeSnackbarHost(
         hostState = state,
         modifier = modifier.toComposeModifier(),
         snackbar = { snackbarData ->
-            val current = props.state.currentSnackbarData
-            if (current != null && snackbarContent != null) {
-                snackbarContent(current)
+            if (snackbarContent != null) {
+                snackbarContent((snackbarData.visuals as NativeSnackbarVisuals).request)
             } else {
                 val shape = appearance.nativeShape(SnackbarDefaults.shape)
                 Snackbar(
