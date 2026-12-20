@@ -5,6 +5,7 @@ public abstract interface class io/github/samuolis/domposable/ksp/DomposableFunc
 public final class io/github/samuolis/domposable/ksp/DomposableFunctionProcessor : com/google/devtools/ksp/processing/SymbolProcessor {
 	public fun <init> (Lcom/google/devtools/ksp/processing/SymbolProcessorEnvironment;Ljava/util/Map;)V
 	public fun finish ()V
+	public fun getApiFeatures ()Lcom/google/devtools/ksp/ApiFeatures;
 	public fun onError ()V
 	public fun process (Lcom/google/devtools/ksp/processing/Resolver;)Ljava/util/List;
 }
@@ -27,6 +28,7 @@ public final class io/github/samuolis/domposable/ksp/DomposableGeneratedSource {
 public final class io/github/samuolis/domposable/ksp/DomposableProcessor : com/google/devtools/ksp/processing/SymbolProcessor {
 	public fun <init> (Lcom/google/devtools/ksp/processing/SymbolProcessorEnvironment;)V
 	public fun finish ()V
+	public fun getApiFeatures ()Lcom/google/devtools/ksp/ApiFeatures;
 	public fun onError ()V
 	public fun process (Lcom/google/devtools/ksp/processing/Resolver;)Ljava/util/List;
 }

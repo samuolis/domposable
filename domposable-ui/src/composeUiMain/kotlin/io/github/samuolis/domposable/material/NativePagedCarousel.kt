@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.samuolis.domposable.foundation.DomposableButtonStyle
 import io.github.samuolis.domposable.ui.DomposableButtonProps
 import io.github.samuolis.domposable.ui.DomposableCarouselControlsAppearance
@@ -97,14 +98,11 @@ internal fun NativePagedCarousel(
                     maxWidth - inset - spacing - layout.compactTrailingPeek.value.dp
                 }
             ).coerceAtLeast(1.dp)
+        val density = LocalDensity.current
         val textScale =
-            if (layout.heightTextScaleReference ==
-                null
-            ) {
-                1f
-            } else {
-                LocalDensity.current.fontScale.coerceAtLeast(1f)
-            }
+            layout.heightTextScaleReference?.let { reference ->
+                with(density) { (reference.value.sp.toDp().value / reference.value).coerceAtLeast(1f) }
+            } ?: 1f
         val pageHeight =
             (if (wide) layout.wideHeight else layout.compactHeight)
                 ?.value
