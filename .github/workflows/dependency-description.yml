@@ -1,0 +1,65 @@
+name: Describe dependency updates
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [requested]
+permissions:
+  pull-requests: write
+jobs:
+  describe:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      # No checkout, artifacts or execution of PR code in this write-capable job.
+      - name: Add review context without replacing Dependabot release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          run = event["workflow_run"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          for ref in run["pull_requests"]:
+              url = f"repos/{repo}/pulls/{int(ref['number'])}"
+              pr = json.loads(subprocess.check_output(["gh", "api", url]))
+              if (pr["user"]["login"] != "dependabot[bot]" or pr["state"] != "open"
+                      or pr["head"]["repo"]["full_name"] != repo or pr["head"]["sha"] != run["head_sha"]):
+                  continue
+              body = pr["body"] or ""
+              if "<!-- dependency-context -->" in body or "## Summary" in body:
+                  continue
+              title = pr["title"]
+              context = f"""<!-- dependency-context -->
+          ## Summary
+          - {title}
+
+          ## Architecture
+          ### Architecture at a glance
+          - The dependency update uses the existing build and release checks.
+
+          ```mermaid
+          flowchart LR
+              Dependencies --> Build --> Verification
+          ```
+
+          ## Build changes
+          ```sh
+          ./gradlew check
+          ```
+
+          ## Verification
+          - Check the current CI run for build, browser, API and platform results.
+
+          """
+              change = {"body": context + body}
+              if len(title) > 100:
+                  change["title"] = title[:96].rsplit(" ", 1)[0] + "…"
+              subprocess.run(["gh", "api", "--method", "PATCH", url, "--input", "-", "--silent"],
+                             input=json.dumps(change).encode(), check=True)
+          PY

@@ -3,15 +3,32 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: {interval: weekly}
+    groups:
+      actions-maintenance:
+        patterns: ['*']
+        update-types: [minor, patch]
   - package-ecosystem: gradle
     directory: /
     schedule: {interval: weekly}
     groups:
       compose-toolchain:
         patterns: ['org.jetbrains.kotlin*', 'org.jetbrains.compose*', 'com.google.devtools.ksp*']
+        update-types: [minor, patch]
+      gradle-maintenance:
+        patterns: ['*']
+        exclude-patterns: ['com.android.*', 'org.jetbrains.dokka*', 'gradle-wrapper']
+        update-types: [minor, patch]
   - package-ecosystem: npm
     directory: /
     schedule: {interval: weekly}
+    groups:
+      browser-tests:
+        patterns: ['*']
+        update-types: [minor, patch]
   - package-ecosystem: pip
     directory: /docs
     schedule: {interval: weekly}
+    groups:
+      docs-maintenance:
+        patterns: ['*']
+        update-types: [minor, patch]

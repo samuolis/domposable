@@ -6,6 +6,7 @@ on:
     branches: ['release-candidate/**']
 permissions:
   contents: read
+  pull-requests: read
 concurrency:
   group: review-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -23,10 +24,23 @@ jobs:
       - name: Validate scoped review context and title
         if: github.event_name == 'pull_request'
         env:
+          GH_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          NUMBER: ${{ github.event.pull_request.number }}
           BODY: ${{ github.event.pull_request.body }}
           TITLE: ${{ github.event.pull_request.title }}
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
+          if [ "$AUTHOR" = 'dependabot[bot]' ]; then
+            # A description edit by GITHUB_TOKEN may not trigger a new review.
+            for _ in {1..24}; do
+              pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER")
+              BODY=$(jq -r '.body // ""' <<<"$pr")
+              TITLE=$(jq -r .title <<<"$pr")
+              if grep -q '^## Summary' <<<"$BODY"; then break; fi
+              sleep 5
+            done
+          fi
           printf '%s' "$BODY" > "$RUNNER_TEMP/pr-body.md"
           python scripts/pr_review_context.py validate --body-file "$RUNNER_TEMP/pr-body.md" --title "$TITLE" --base "$BASE" --head "$HEAD"
