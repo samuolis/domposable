@@ -15,11 +15,11 @@ internal const val HTML_CONTROL_SLOT_CSS = """
 :is(.d-section-selection,.d-cell-plain).d-selection-row:not(.d-cell-disabled):active{background:color-mix(in srgb,var(--d-on-surface) 12%,transparent)}
 @media(prefers-reduced-motion:reduce){:is(.d-section-selection,.d-cell-plain).d-selection-row{transition:none}}
 .d-select-control{position:relative;min-width:0}
-.d-select-control>select{display:block;width:100%;min-width:0;appearance:none;text-overflow:ellipsis}
+.d-field .d-select-control>select{padding-block:15px;display:block;width:100%;min-width:0;appearance:none;text-overflow:ellipsis}
 .d-select-control::after{content:"";position:absolute;pointer-events:none;inset-inline-end:16px;top:50%;width:8px;height:8px;box-sizing:border-box;border-inline-end:2px solid;border-bottom:2px solid;transform:translateY(-70%) rotate(45deg);color:var(--d-on-surface-variant)}
 .d-select-control:dir(rtl)::after{transform:translateY(-70%) rotate(-45deg)}
 .d-select-control:has(select:disabled)::after{opacity:.38}
-@media(forced-colors:active){.d-select-control>select{appearance:auto}.d-select-control::after{display:none}}
+@media(forced-colors:active){.d-field .d-select-control>select{appearance:auto}.d-select-control::after{display:none}}
 .d-select-option.d-cell-plain{display:flex}
 .d-select-option:focus-within{outline:2px solid var(--d-primary);outline-offset:2px}
 @media(forced-colors:active){.d-select-option:focus-within{outline:2px solid Highlight;outline-offset:2px}}

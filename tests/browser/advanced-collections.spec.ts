@@ -28,6 +28,7 @@ test('select reserves a logical end slot without blocking the native control', a
   for (const dir of ['ltr', 'rtl']) {
     await field.evaluate((node, direction) => node.parentElement!.dir = direction, dir);
     await expect(field).toHaveCSS('padding-inline-end', '44px');
+    await expect(field).toHaveCSS('height', '56px');
     const arrow = await field.evaluate(node => {
       const style = getComputedStyle(node.parentElement!, '::after');
       return [style.insetInlineEnd, style.pointerEvents];
