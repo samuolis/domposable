@@ -95,6 +95,8 @@ internal fun <T : HTMLElement> AttrsScope<T>.floatingControlStyle(
         property("box-sizing", "border-box")
         property("min-height", "${appearance.minHeight?.value ?: MATERIAL_FIELD_MIN_HEIGHT}px")
         property("border", "${width}px solid $borderColor")
+        val inset = if (appearance.variant == DomposableTextFieldVariant.Filled) 0f else width
+        property("--d-field-inline-border", "${inset}px")
         appearance.colors.container.color(props.enabled, props.isError, focused)?.let {
             property("background-color", it.css())
         }
@@ -139,13 +141,9 @@ internal fun <T : HTMLElement> AttrsScope<T>.floatingSlotStyle(
         property("align-items", "center")
         property("justify-content", "center")
         if (decorative) property("pointer-events", "none")
-        if (leading) {
-            property("inset-inline-start", "2px")
-            property("width", if (decorative) "40px" else "48px")
-        } else {
-            property("inset-inline-end", "2px")
-            property("width", if (decorative) "40px" else "48px")
-        }
+        val edge = if (leading) "inset-inline-start" else "inset-inline-end"
+        property(edge, "calc(0px - var(--d-field-inline-border))")
+        property("width", if (decorative) "40px" else "48px")
     }
 }
 
@@ -189,16 +187,13 @@ internal fun <T : HTMLElement> AttrsScope<T>.fieldLabelStyle(
         textAppearance?.let { applyTextAppearance(it) }
         if (appearance.floatingLabel) {
             property("pointer-events", "none")
-            property(
-                "max-width",
-                if (props.leadingIcon != null &&
-                    !floating
-                ) {
-                    if (decorations.leading) "calc(100% - 64px)" else "calc(100% - 80px)"
+            val labelEnd =
+                if (!floating && props.trailingIcon != null) {
+                    if (decorations.trailing) 44f else 52f
                 } else {
-                    "calc(100% - 32px)"
-                },
-            )
+                    appearance.contentPadding?.end?.value ?: MATERIAL_FIELD_PADDING
+                }
+            property("max-width", "calc(100% - ${labelStart + labelEnd}px)")
             property("overflow", "hidden")
             property("text-overflow", "ellipsis")
             property("white-space", "nowrap")

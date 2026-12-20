@@ -245,46 +245,50 @@ internal fun HtmlSelect(
     DomposableHtmlModifiers(modifier) {
         Div(attrs = { classes("d-field") }) {
             Label(forId = inputId) { Text(props.label) }
-            Select(attrs = {
-                domposableAttributes(modifier)
-                id(inputId)
-                ref { select ->
-                    element = select
-                    onDispose { element = null }
-                }
-                if (!props.enabled) disabled()
-                style {
-                    (if (props.enabled) appearance.container else appearance.disabledContainer)?.let {
-                        property("background-color", it.css())
+            Div(attrs = { classes("d-select-control") }) {
+                Select(attrs = {
+                    domposableAttributes(modifier)
+                    id(inputId)
+                    ref { select ->
+                        element = select
+                        onDispose { element = null }
                     }
-                    (if (props.enabled) appearance.content else appearance.disabledContent)?.let {
-                        property(
-                            "color",
-                            it.css(),
-                        )
+                    if (!props.enabled) disabled()
+                    style {
+                        (if (props.enabled) appearance.container else appearance.disabledContainer)?.let {
+                            property("background-color", it.css())
+                        }
+                        (if (props.enabled) appearance.content else appearance.disabledContent)?.let {
+                            property(
+                                "color",
+                                it.css(),
+                            )
+                        }
+                        (if (props.enabled) appearance.border else appearance.disabledBorder)?.let {
+                            property("border", "${appearance.borderWidth?.value ?: 1f}px solid ${it.css()}")
+                        }
+                        appearance.borderWidth?.let { property("border-width", "${it.value}px") }
+                        appearance.shape?.let { materialShape(it) }
+                        appearance.minHeight?.let { property("min-height", "${it.value}px") }
+                        appearance.minWidth?.let { property("min-width", "${it.value}px") }
+                        appearance.contentPadding?.let { property("padding", it.cssPadding()) }
+                        val end = appearance.contentPadding?.end?.value ?: 16f
+                        property("padding-inline-end", "${end.coerceAtLeast(44f)}px")
+                        appearance.textAppearance?.let { applyCatalogTextAppearance(it) }
+                        property("accent-color", appearance.container?.css() ?: "var(--d-primary)")
                     }
-                    (if (props.enabled) appearance.border else appearance.disabledBorder)?.let {
-                        property("border", "${appearance.borderWidth?.value ?: 1f}px solid ${it.css()}")
+                    props.error?.let {
+                        attr("aria-invalid", "true")
+                        attr("aria-describedby", "$inputId-error")
                     }
-                    appearance.borderWidth?.let { property("border-width", "${it.value}px") }
-                    appearance.shape?.let { materialShape(it) }
-                    appearance.minHeight?.let { property("min-height", "${it.value}px") }
-                    appearance.minWidth?.let { property("min-width", "${it.value}px") }
-                    appearance.contentPadding?.let { property("padding", it.cssPadding()) }
-                    appearance.textAppearance?.let { applyCatalogTextAppearance(it) }
-                    property("accent-color", appearance.container?.css() ?: "var(--d-primary)")
-                }
-                props.error?.let {
-                    attr("aria-invalid", "true")
-                    attr("aria-describedby", "$inputId-error")
-                }
-                onChange { props.onValueChange(it.value ?: props.value) }
-            }) {
-                props.options.forEach { option ->
-                    Option(value = option.value, attrs = {
-                        if (option.value == props.value) attr("selected", "")
-                        if (!option.enabled) disabled()
-                    }) { Text(option.label) }
+                    onChange { props.onValueChange(it.value ?: props.value) }
+                }) {
+                    props.options.forEach { option ->
+                        Option(value = option.value, attrs = {
+                            if (option.value == props.value) attr("selected", "")
+                            if (!option.enabled) disabled()
+                        }) { Text(option.label) }
+                    }
                 }
             }
             props.error?.let { message ->

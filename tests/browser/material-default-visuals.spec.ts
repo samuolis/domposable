@@ -514,6 +514,7 @@ test('decorative selector arrow opens the field and stays inset from its edge', 
   const iconBounds = await arrow.locator('svg').boundingBox();
   if (!controlBounds || !iconBounds) throw new Error('The selector and arrow must be visible');
   const inset = controlBounds.x + controlBounds.width - iconBounds.x - iconBounds.width;
+  expect(Math.abs(controlBounds.x + controlBounds.width - iconBounds.x - iconBounds.width / 2 - 20)).toBeLessThan(1);
   expect(inset).toBeGreaterThanOrEqual(8);
   expect(inset).toBeLessThanOrEqual(16);
   expect(Math.abs((iconBounds.y + iconBounds.height / 2) - (controlBounds.y + controlBounds.height / 2))).toBeLessThan(1);
