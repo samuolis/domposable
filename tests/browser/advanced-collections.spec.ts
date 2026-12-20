@@ -23,6 +23,20 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Collection recipes' })).toBeVisible();
 });
 
+test('select reserves a logical end slot without blocking the native control', async ({ page }) => {
+  const field = page.getByRole('combobox', { name: 'Collection layout', exact: true });
+  for (const dir of ['ltr', 'rtl']) {
+    await field.evaluate((node, direction) => node.parentElement!.dir = direction, dir);
+    await expect(field).toHaveCSS('padding-inline-end', '44px');
+    const arrow = await field.evaluate(node => {
+      const style = getComputedStyle(node.parentElement!, '::after');
+      return [style.insetInlineEnd, style.pointerEvents];
+    });
+    expect(arrow).toEqual(['16px', 'none']);
+  }
+  await select(page, 'Semantic table', 'table');
+});
+
 for (const [mode, kind] of modes) {
   test(`${mode}: bounded DOM, focused draft and stable keys across reorder and removal`, async ({ page, browserName }) => {
     const viewport = await select(page, mode, kind);

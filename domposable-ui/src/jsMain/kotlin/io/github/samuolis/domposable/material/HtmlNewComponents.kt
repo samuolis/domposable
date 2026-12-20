@@ -51,6 +51,7 @@ import io.github.samuolis.domposable.ui.LocalDomposableTokens
 import io.github.samuolis.domposable.ui.background
 import io.github.samuolis.domposable.ui.domposableAttributes
 import io.github.samuolis.domposable.ui.domposableFormEnabled
+import io.github.samuolis.domposable.ui.fillMaxWidth
 import io.github.samuolis.domposable.ui.height
 import io.github.samuolis.domposable.ui.minHeight
 import io.github.samuolis.domposable.ui.offset
@@ -587,7 +588,7 @@ internal fun HtmlListItem(
     props: DomposableListItemProps,
     modifier: DomposableModifier,
 ) {
-    DomposableHtmlModifiers(modifier) {
+    DomposableHtmlModifiers(modifier.fillMaxWidth()) {
         val appearance = props.appearance ?: LocalDomposableTokens.current.components.listItem
         val enabled = props.enabled && domposableFormEnabled()
         val content: @Composable () -> Unit = {
