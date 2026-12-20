@@ -98,11 +98,13 @@ internal fun NativePagedCarousel(
                     maxWidth - inset - spacing - layout.compactTrailingPeek.value.dp
                 }
             ).coerceAtLeast(1.dp)
-        val density = LocalDensity.current
+        // Use the small-text scale for page height. Android scales large glyphs nonlinearly.
         val textScale =
-            layout.heightTextScaleReference?.let { reference ->
-                with(density) { (reference.value.sp.toDp().value / reference.value).coerceAtLeast(1f) }
-            } ?: 1f
+            if (layout.heightTextScaleReference == null) {
+                1f
+            } else {
+                with(LocalDensity.current) { (1.sp.toPx() / density).coerceAtLeast(1f) }
+            }
         val pageHeight =
             (if (wide) layout.wideHeight else layout.compactHeight)
                 ?.value
