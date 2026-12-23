@@ -30,6 +30,7 @@ import kotlinx.browser.document
 import kotlinx.browser.window
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.promise
 import org.jetbrains.compose.web.dom.Button
 import org.jetbrains.compose.web.dom.Div
@@ -187,57 +188,64 @@ class HtmlModalLifecycleTest {
     }
 
     @Test
-    fun sheetSwipeUsesPointerUpPositionWhenMoveEventsAreCoalesced() {
-        withFallbackDialogs {
-            var dismissals = 0
-            withHost(content = {
-                DomposableBottomSheet("Swipe", { dismissals++ }) { DomposableText("Sheet content") }
-            }) { root ->
-                val sheet = root.querySelector("dialog") as HTMLElement
-                val handle = sheet.querySelector(".d-sheet-drag-handle") as HTMLElement
-                assertEquals("-1", sheet.getAttribute("tabindex"))
-                handle.asDynamic().setPointerCapture = js("(pointerId) => {}")
-                handle.asDynamic().hasPointerCapture = js("(pointerId) => false")
-                val bounds = handle.getBoundingClientRect()
-                val x = bounds.left + bounds.width / 2
-                val y = bounds.top + bounds.height / 2
+    fun sheetSwipeUsesPointerUpPositionWhenMoveEventsAreCoalesced() =
+        CoroutineScope(Dispatchers.Unconfined).promise {
+            withFallbackDialogs {
+                var dismissals = 0
+                withModalHost(content = {
+                    DomposableBottomSheet("Swipe", { dismissals++ }) { DomposableText("Sheet content") }
+                }) { root ->
+                    val sheet = root.querySelector("dialog") as HTMLElement
+                    val handle = sheet.querySelector(".d-sheet-drag-handle") as HTMLElement
+                    assertEquals("-1", sheet.getAttribute("tabindex"))
+                    handle.style.setProperty("display", "flex", "important")
+                    handle.asDynamic().setPointerCapture = js("(pointerId) => {}")
+                    handle.asDynamic().hasPointerCapture = js("(pointerId) => false")
+                    val bounds = handle.getBoundingClientRect()
+                    val x = bounds.left + bounds.width / 2
+                    val y = bounds.top + bounds.height / 2
 
-                handle.dispatchEvent(pointerEvent("pointerdown", 23, x, y))
-                handle.dispatchEvent(pointerEvent("pointerup", 23, x + 180, y + 130))
-                assertEquals(0, dismissals, "A horizontally dominant release must not dismiss")
+                    handle.dispatchEvent(pointerEvent("pointerdown", 23, x, y))
+                    handle.dispatchEvent(pointerEvent("pointerup", 23, x + 180, y + 130))
+                    assertEquals(0, dismissals, "A horizontally dominant release must not dismiss")
 
-                handle.dispatchEvent(pointerEvent("pointerdown", 24, x, y))
-                handle.dispatchEvent(pointerEvent("pointermove", 24, x, y + 180))
-                handle.dispatchEvent(pointerEvent("pointerup", 24, x, y + 20))
-                assertEquals(0, dismissals, "The release position, not the earlier peak, determines distance")
+                    handle.dispatchEvent(pointerEvent("pointerdown", 24, x, y))
+                    handle.dispatchEvent(pointerEvent("pointermove", 24, x, y + 180))
+                    handle.dispatchEvent(pointerEvent("pointerup", 24, x, y + 20))
+                    assertEquals(0, dismissals, "The release position, not the earlier peak, determines distance")
 
-                handle.dispatchEvent(pointerEvent("pointerdown", 25, x, y))
-                handle.dispatchEvent(pointerEvent("pointerup", 25, x, y + 180))
+                    val currentBounds = handle.getBoundingClientRect()
+                    val currentX = currentBounds.left + currentBounds.width / 2
+                    val currentY = currentBounds.top + currentBounds.height / 2
+                    handle.dispatchEvent(pointerEvent("pointerdown", 25, currentX, currentY))
+                    handle.dispatchEvent(pointerEvent("pointerup", 25, currentX, currentY + 180))
 
-                assertEquals(1, dismissals)
+                    delay(240)
+                    assertEquals(1, dismissals)
+                }
             }
         }
-    }
 
     @Test
-    fun longSheetExpandsThenCollapsesBeforeDismissal() {
-        withFallbackDialogs {
-            var dismissals = 0
-            val layout = DomposableModalLayout(maxViewportFraction = 1f, viewportInset = 16.dp)
-            withHost(content = {
-                DomposableBottomSheet(
-                    "Long sheet",
-                    { dismissals++ },
-                    layout = layout,
-                ) { DomposableText("Long content") }
-            }) { root ->
-                val sheet = root.querySelector("dialog") as HTMLElement
-                val handle = sheet.querySelector(".d-sheet-drag-handle") as HTMLElement
-                handle.style.setProperty("display", "flex", "important")
-                assertEquals("flex", window.getComputedStyle(handle).display)
-                val setScrollMetrics: dynamic =
-                    js(
-                        """(element) => {
+    fun longSheetExpandsThenCollapsesBeforeDismissal() =
+        CoroutineScope(Dispatchers.Unconfined).promise {
+            withFallbackDialogs {
+                var dismissals = 0
+                val layout = DomposableModalLayout(maxViewportFraction = 1f, viewportInset = 16.dp)
+                withModalHost(content = {
+                    DomposableBottomSheet(
+                        "Long sheet",
+                        { dismissals++ },
+                        layout = layout,
+                    ) { DomposableText("Long content") }
+                }) { root ->
+                    val sheet = root.querySelector("dialog") as HTMLElement
+                    val handle = sheet.querySelector(".d-sheet-drag-handle") as HTMLElement
+                    handle.style.setProperty("display", "flex", "important")
+                    assertEquals("flex", window.getComputedStyle(handle).display)
+                    val setScrollMetrics: dynamic =
+                        js(
+                            """(element) => {
                             Object.defineProperty(element, 'scrollHeight', {
                                 configurable: true,
                                 get: () => 900,
@@ -247,35 +255,41 @@ class HtmlModalLifecycleTest {
                                 get: () => 400,
                             });
                         }""",
+                        )
+                    setScrollMetrics(sheet)
+                    handle.asDynamic().setPointerCapture = js("(pointerId) => {}")
+                    handle.asDynamic().hasPointerCapture = js("(pointerId) => false")
+                    val bounds = handle.getBoundingClientRect()
+                    val x = bounds.left + bounds.width / 2
+                    val y = bounds.top + bounds.height / 2
+
+                    handle.dispatchEvent(pointerEvent("pointerdown", 31, x, y))
+                    handle.dispatchEvent(pointerEvent("pointermove", 31, x, y - 60))
+                    assertTrue(
+                        sheet.style.getPropertyValue("max-height").contains("px"),
+                        "The sheet follows an upward drag",
                     )
-                setScrollMetrics(sheet)
-                handle.asDynamic().setPointerCapture = js("(pointerId) => {}")
-                handle.asDynamic().hasPointerCapture = js("(pointerId) => false")
-                val bounds = handle.getBoundingClientRect()
-                val x = bounds.left + bounds.width / 2
-                val y = bounds.top + bounds.height / 2
+                    handle.dispatchEvent(pointerEvent("pointerup", 31, x, y - 160))
+                    assertTrue(sheet.classList.contains("d-sheet-expanded"), "Upward drag should expand the long sheet")
+                    assertTrue(sheet.style.getPropertyValue("max-height").contains("100dvh"))
+                    assertEquals(0, dismissals)
 
-                handle.dispatchEvent(pointerEvent("pointerdown", 31, x, y))
-                handle.dispatchEvent(pointerEvent("pointerup", 31, x, y - 160))
-                assertTrue(sheet.classList.contains("d-sheet-expanded"), "Upward drag should expand the long sheet")
-                assertTrue(sheet.style.getPropertyValue("max-height").contains("100dvh"))
-                assertEquals(0, dismissals)
+                    handle.dispatchEvent(pointerEvent("pointerdown", 32, x, y))
+                    handle.dispatchEvent(pointerEvent("pointerup", 32, x, y + 160))
+                    assertTrue(
+                        !sheet.classList.contains("d-sheet-expanded"),
+                        "Downward drag should return to the partial anchor",
+                    )
+                    assertTrue(sheet.style.getPropertyValue("max-height").startsWith("min(50dvh,"))
+                    assertEquals(0, dismissals)
 
-                handle.dispatchEvent(pointerEvent("pointerdown", 32, x, y))
-                handle.dispatchEvent(pointerEvent("pointerup", 32, x, y + 160))
-                assertTrue(
-                    !sheet.classList.contains("d-sheet-expanded"),
-                    "Downward drag should return to the partial anchor",
-                )
-                assertTrue(sheet.style.getPropertyValue("max-height").startsWith("min(50dvh,"))
-                assertEquals(0, dismissals)
-
-                handle.dispatchEvent(pointerEvent("pointerdown", 33, x, y))
-                handle.dispatchEvent(pointerEvent("pointerup", 33, x, y + 160))
-                assertEquals(1, dismissals)
+                    handle.dispatchEvent(pointerEvent("pointerdown", 33, x, y))
+                    handle.dispatchEvent(pointerEvent("pointerup", 33, x, y + 160))
+                    delay(240)
+                    assertEquals(1, dismissals)
+                }
             }
         }
-    }
 
     @Test
     fun fullHeightRespectsTheExplicitPartialExpansionOption() {
