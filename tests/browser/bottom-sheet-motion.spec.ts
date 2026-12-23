@@ -1,0 +1,35 @@
+import { test, expect } from '@playwright/test';
+
+test('a long sheet follows a drag and settles at each anchor', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#/material/compare/light/integration');
+  await page.getByTestId('shared-long-sheet-open').click();
+  const sheet = page.locator('dialog.d-sheet');
+  const handle = sheet.locator('.d-sheet-drag-handle');
+  await expect(sheet).toBeVisible();
+  const before = await sheet.boundingBox();
+  const grip = await handle.boundingBox();
+  if (!before || !grip) throw new Error('Sheet is not laid out');
+  const x = grip.x + grip.width / 2;
+  const y = grip.y + grip.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y - 100, { steps: 5 });
+  const dragging = await sheet.boundingBox();
+  expect(dragging!.y).toBeLessThan(before.y - 60);
+  await page.mouse.up();
+  await expect(sheet).toHaveClass(/d-sheet-expanded/);
+  await expect.poll(async () => (await sheet.boundingBox())!.y).toBeLessThan(before.y - 150);
+  await expect.poll(async () => (await sheet.boundingBox())!.height).toBeGreaterThan(804);
+  const expandedGrip = await handle.boundingBox();
+  if (!expandedGrip) throw new Error('Expanded sheet is not laid out');
+  const expandedY = expandedGrip.y + expandedGrip.height / 2;
+  await page.mouse.move(x, expandedY);
+  await page.mouse.down();
+  await page.mouse.move(x, expandedY + 120, { steps: 5 });
+  const collapsing = await sheet.boundingBox();
+  expect(collapsing!.y).toBeGreaterThan(expandedGrip.y + 60);
+  await page.mouse.up();
+  await expect(sheet).not.toHaveClass(/d-sheet-expanded/);
+  await expect.poll(async () => (await sheet.boundingBox())!.y).toBeGreaterThan(before.y - 10);
+});
