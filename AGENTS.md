@@ -20,3 +20,19 @@
 - ABI baseline changes need `API compatibility` fields for classification (additive/breaking/tooling-only), migration and release impact (patch/minor/major). Inspect both PR-base and latest-release diffs. Regenerating a dump does not establish compatibility; pre-1.0 breaks require a minor release and migration notes, stable breaks a major release.
 - Visual changes need descriptive inline previews. Existing scenarios show Main | Pixel difference | PR; added scenarios show the new preview. Publish generated review images as content-addressed GitHub release assets in the `visual-evidence` bucket, using absolute HTTPS PNG URLs. Never overwrite an existing asset or create image branches. Verify image bytes and rendered PR previews before declaring review ready.
 - Checked-in golden inputs belong in `screenshots/`. CI exports captures and diffs as artifacts; maintainers inspect candidates before updating goldens. Recording runs cannot satisfy `CI passed`.
+
+## Agent usage limits
+
+Added after parallel agents used up all Codex credits in December 2026. These apply to every agent
+and every model. Only Samuolis can lift one, for a named task.
+
+- Run one long goal at a time across all repositories. If another is already active, do not start one.
+- A goal needs a concrete finish condition. No open-ended "keep improving" goals.
+- Use at most 2 subagents at once, and no nested subagents. Do small tasks yourself.
+- Set the subagent model explicitly to `gpt-6-luna` (in Codex) and pass a short brief, not the
+  forked conversation history.
+- Do not poll in sleep loops. Use one blocking wait (for example `gh run watch`), since every
+  wake-up resends the whole context.
+- After 2 hours of work or one finished milestone, stop, report progress and wait for Samuolis.
+- If a usage limit or low-credit warning appears, stop all subagents and write a short handoff.
+  Never buy credits or switch to a paid fallback to continue.
